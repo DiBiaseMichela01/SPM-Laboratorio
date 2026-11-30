@@ -92,13 +92,89 @@ and activities.
 
 | T3.5 | Implement local storage and duplicate handling | 8 | Done |
 
-| T3.6 | Implement protected backend endpoints for stored content | 6 | To Do |
+| T3.6 | Implement protected backend endpoints for stored content | 6 | Done |
 
 | T3.7 | Implement React tourism content display | 10 | To Do |
 
 | T3.8 | Perform testing, integration checks and documentation | 10 | To Do |
 
 | \*\*Total\*\* | | \*\*70\*\* | |
+
+
+
+\### T3.6 — Protected Backend Endpoints: Testing Strategy
+
+
+
+\*\*Implementation Status:\*\* Done
+
+
+
+Implemented JWT-protected endpoints:
+
+\- GET /api/TourismContent
+
+\- GET /api/TourismContent/{id}
+
+
+
+\*\*Manual API Testing — Completed\*\*
+
+
+
+The endpoints were tested manually using PowerShell
+
+and curl, following the official .NET slides (15/43).
+
+
+
+Verified scenarios:
+
+\- GET all without JWT: 401 Unauthorized.
+
+\- GET all with valid JWT: 200 OK.
+
+\- GET by ID without JWT: 401 Unauthorized.
+
+\- GET by nonexistent ID with valid JWT: 404 Not Found.
+
+
+
+\*\*Automated Testing — Planned for T3.8\*\*
+
+
+
+Automated integration tests will be implemented using
+
+NUnit, following the official Unit Testing slides.
+
+
+
+Planned scenarios:
+
+\- Reject unauthenticated requests.
+
+\- Retrieve content with a valid JWT.
+
+\- Return 404 for nonexistent records.
+
+\- Return 200 with correct data for existing records.
+
+
+
+Tests will use isolated data to ensure repeatability.
+
+
+
+Manual tests verify the initial API behaviour.
+
+Automated tests will support regression testing.
+
+
+
+US-03 remains In Progress until React integration,
+
+automated testing and the Definition of Done are completed.
 
 
 
@@ -385,6 +461,10 @@ partial completion during the Sprint.
 | 2026-11-19 | Day 4 - T3.4: Data validation and transformation | Implemented TourismContentMapper with GUID and name validation, optional field handling, HTML description cleaning and 4 NUnit unit tests | T3.4 completed. All 8 NUnit tests passed. Sample records from all four API categories were checked for field compatibility. Actual hours not recorded. |
 
 | 2026-11-24 | Day 5 - T3.5: Local storage and duplicate handling | Implemented TourismContentStorageService with SQLite persistence and duplicate detection; added 3 NUnit tests for new records, duplicates within the same import and records already stored | T3.5 completed. All 11 NUnit tests passed. Actual hours not recorded. |
+
+| 2026-11-30 | Day 6 - T3.6: Protected backend endpoints | Implemented TourismContentController with JWT-protected GET all and GET by ID endpoints; verified HTTP 200, 401 and 404 responses using PowerShell and curl | T3.6 completed. Backend build succeeded. Automated integration tests planned for T3.8. Actual hours not recorded. |
+
+
 
 
 

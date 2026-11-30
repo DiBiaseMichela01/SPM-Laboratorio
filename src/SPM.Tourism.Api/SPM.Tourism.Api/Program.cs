@@ -62,7 +62,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<AuthService>();
 
 // Register the service for retrieving external tourism data
-builder.Services.AddScoped<TourismApiService>();
+builder.Services.AddScoped<TourismContentStorageService>();
 
 // Configure the HTTP client for the external tourism API
 builder.Services.AddHttpClient("TourismApi", client =>
