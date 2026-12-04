@@ -1,5 +1,5 @@
 import { useState } from "react";
-function LoginForm() {
+function LoginForm({ onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [authToken, setAuthToken] = useState("");
@@ -58,8 +58,8 @@ function LoginForm() {
         // Clear any previous login error
         setLoginError("");
 
-        // Store the JWT temporarily in React state
-        setAuthToken(data.token);
+          // Notify the parent component after login
+          onLogin?.(data.token);
 
         console.log("JWT received:", Boolean(data.token));
       } else if (response.status === 401) {

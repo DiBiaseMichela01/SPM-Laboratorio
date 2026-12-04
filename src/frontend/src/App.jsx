@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import LoginForm from './LoginForm'
+import HomePage from './HomePage'
 
 function App() {
   const [email, setEmail] = useState('')
@@ -9,6 +10,9 @@ function App() {
   const [errors, setErrors] = useState({})
   const [successMessage, setSuccessMessage] = useState('')
   const [activeTab, setActiveTab] = useState('login')
+  const [authToken, setAuthToken] = useState('')
+  // Store tourism content received from the API
+  const [tourismContents, setTourismContents] = useState(null)
 
   const handleRegister = async(event) => {
   event.preventDefault()
@@ -66,7 +70,13 @@ if (response.ok) {
   alert('Unable to connect to the server.')
 }
 
-}
+    }
+
+
+ if (authToken) {
+     return <HomePage authToken={authToken} onLogout={() => setAuthToken(null)} />
+ }
+
 
 return (
   <main>
@@ -186,7 +196,51 @@ return (
   </>
 )}
 
-{activeTab === 'login' && <LoginForm />}
+        {activeTab === 'login' && <LoginForm onLogin={setAuthToken} />}
+        {authToken && (
+            <p className="success-message" role="status">
+                Authentication token available.
+            </p>
+        )}
+        {authToken && (
+            <button
+                type="button"
+                onClick={async () => {
+                    try {
+                        // Request protected tourism content
+                        const response = await fetch(
+                            'https://localhost:7067/api/TourismContent',
+                            {
+                                headers: {
+                                    Authorization: `Bearer ${authToken}`
+                                }
+                            }
+                        )
+
+                        console.log('Tourism content HTTP status:', response.status)
+
+                        if (response.ok) {
+                            const contents = await response.json()
+
+                            // Store the received tourism records
+                            setTourismContents(contents)
+
+                            console.log('Tourism content records:', contents)
+                        }
+                    } catch (error) {
+                        console.error('Tourism content request failed:', error)
+                    }
+                }}
+            >
+                Load tourism content
+
+            </button>
+        )}
+        {tourismContents !== null && tourismContents.length === 0 && (
+            <p role="status">
+                No tourism content available yet.
+            </p>
+        )}
 
   </main>
 )

@@ -71,6 +71,11 @@ builder.Services.AddHttpClient("TourismApi", client =>
     client.Timeout = TimeSpan.FromSeconds(30);
 });
 
+// Register the external tourism API service
+builder.Services.AddScoped<TourismApiService>();
+// Register the tourism content import service
+builder.Services.AddScoped<TourismContentImportService>();
+
 builder.Services.AddScoped<JwtTokenService>();
 
 // Configure JWT Bearer authentication
@@ -120,5 +125,19 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+if (app.Environment.IsDevelopment())
+{
+    // Allow manual tourism data import during development
+    app.MapPost("/api/TourismContent/import",
+        async (TourismContentImportService importService) =>
+        {
+            int inserted = await importService.ImportGradaraAsync();
+
+            return Results.Ok(new { inserted });
+        })
+        .RequireAuthorization();
+}
+
 
 app.Run();
