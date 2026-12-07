@@ -94,9 +94,9 @@ and activities.
 
 | T3.6 | Implement protected backend endpoints for stored content | 6 | Done |
 
-| T3.7 | Implement React tourism content display | 10 | To Do |
+| T3.7 | Implement React tourism content display | 10 | Done |
 
-| T3.8 | Perform testing, integration checks and documentation | 10 | To Do |
+| T3.8 | Perform testing, integration checks and documentation | 10 | In Progress |
 
 | \*\*Total\*\* | | \*\*70\*\* | |
 
@@ -140,35 +140,37 @@ Verified scenarios:
 
 
 
-\*\*Automated Testing — Planned for T3.8\*\*
+\*\*Automated Testing — Completed during T3.8\*\*
 
 
 
-Automated integration tests will be implemented using
+Five NUnit integration tests were implemented using
 
-NUnit, following the official Unit Testing slides.
-
-
-
-Planned scenarios:
-
-\- Reject unauthenticated requests.
-
-\- Retrieve content with a valid JWT.
-
-\- Return 404 for nonexistent records.
-
-\- Return 200 with correct data for existing records.
+WebApplicationFactory and an isolated SQLite in-memory database.
 
 
 
-Tests will use isolated data to ensure repeatability.
+Verified scenarios:
+
+\- GET all without JWT: 401 Unauthorized.
+
+\- GET all with valid JWT: 200 OK.
+
+\- GET by ID without JWT: 401 Unauthorized.
+
+\- GET by nonexistent ID with valid JWT: 404 Not Found.
+
+\- GET by existing ID with valid JWT: 200 OK, with correct content.
 
 
 
-Manual tests verify the initial API behaviour.
+All five integration tests passed.
 
-Automated tests will support regression testing.
+
+
+The tests use isolated data to ensure repeatability
+
+and support regression testing.
 
 
 
@@ -236,6 +238,8 @@ and remaining work.
 
 
 
+
+
 \## 7. External API
 
 
@@ -248,19 +252,27 @@ and remaining work.
 
 
 
-The API supports municipality filtering and pagination.
+The ingestion implementation supports four tourism categories:
+
+\- cultural-institutes-or-sites
+
+\- public-events
+
+\- paths
+
+\- articles
 
 
 
-The cultural sites endpoint returned 15 records for Gradara.
+The latest verified import retrieved 32 tourism records
+
+for Gradara across the four categories.
 
 
 
-Other content categories will be assessed before finalising
+The external API supports municipality filtering and pagination.
 
-the ingestion implementation scope.
-
-
+Retrieved records are validated, transformed and stored locally.
 
 
 
@@ -374,6 +386,106 @@ will be documented when new evidence becomes available.
 
 
 
+\### Risk Review — 2026-12-07
+
+
+
+\*\*R1 — External API Availability\*\*
+
+\- Initial Risk Exposure: 12 (High).
+
+\- Implemented response: HTTP request failures, timeouts and
+
+&#x20; malformed API responses are handled during tourism import.
+
+&#x20; Failures are logged and the import continues with the next category.
+
+\- Verification: An NUnit test simulated HTTP 503 for one
+
+&#x20; category and confirmed successful processing of the other three.
+
+\- Residual risk: A complete API outage can still prevent new
+
+&#x20; content from being imported. Previously stored content remains
+
+&#x20; available through the local database.
+
+\- Assessment: Mitigation verified for HTTP 503.
+
+&#x20; Initial risk values remain unchanged.
+
+
+
+\*\*R2 — Data Quality\*\*
+
+\- Initial Risk Exposure: 9 (Medium).
+
+\- Implemented response: Required fields are validated,
+
+&#x20; optional fields are handled safely and HTML descriptions
+
+&#x20; are cleaned before storage.
+
+\- Verification: Four NUnit mapper tests passed.
+
+\- Residual risk: Unexpected changes in the external API
+
+&#x20; data structure may require further adjustments.
+
+\- Assessment: Mitigation verified. Initial risk values
+
+&#x20; remain unchanged.
+
+
+
+\*\*R3 — Pagination and Duplicate Records\*\*
+
+\- Initial Risk Exposure: 6 (Medium).
+
+\- Implemented response: Automatic API pagination and
+
+&#x20; duplicate detection based on external identifiers.
+
+\- Verification: API retrieval tests and three NUnit
+
+&#x20; storage tests passed.
+
+\- Residual risk: Future changes in API pagination
+
+&#x20; behaviour may require additional verification.
+
+\- Assessment: Mitigation verified. Initial risk values
+
+&#x20; remain unchanged.
+
+
+
+\*\*R4 — Limited Sprint Capacity\*\*
+
+\- Initial Risk Exposure: 12 (High).
+
+\- Observed deviation: Sprint 2 activities continued
+
+&#x20; beyond the initially planned two-week duration.
+
+\- Implemented response: The acceptance criteria were
+
+&#x20; prioritised and task progress was monitored separately
+
+&#x20; from the completion of the User Story.
+
+\- Residual risk: Documentation and Git integration
+
+&#x20; activities are still pending.
+
+\- Assessment: A schedule deviation was identified.
+
+&#x20; Actual working hours were not recorded reliably,
+
+&#x20; so no effort overrun is assumed.
+
+
+
 \## 9. Sprint Monitoring
 
 
@@ -467,6 +579,14 @@ partial completion during the Sprint.
 | 2026-12-03 | T3.7 - React tourism content display | Imported 32 Gradara records; implemented automatic content loading, category-based display, high-resolution images and detail pages | T3.7 implementation progressed. Manual frontend checks performed. Actual hours not recorded. |
 
 | 2026-12-04 | T3.7 - UI improvements and integration | Implemented interactive category filtering, selected-category highlighting and All categories navigation; removed manual import and load buttons; committed and pushed changes (873103e) | Frontend implementation progressed. Final testing and Definition of Done verification pending. Actual hours not recorded. |
+
+| 2026-12-07 | T3.7 - Final React integration verification | Verified the complete authenticated user flow: successful login, automatic display of stored Gradara tourism content, filtering across four categories, All categories reset, Read more detail pages and navigation back to the homepage | T3.7 completed (Done). The React interface successfully retrieves and displays tourism content through JWT-protected backend endpoints. Actual hours not recorded. |
+
+| 2026-12-07 | T3.8 - Automated testing and quality verification | Implemented 5 NUnit HTTP integration tests using WebApplicationFactory and isolated SQLite; added API failure handling with logging and continuation across categories, verified by an additional NUnit test simulating HTTP 503. All 17 NUnit tests passed. Backend compilation, frontend ESLint, Vite production build and manual frontend-backend integration checks succeeded | T3.8 testing and integration checks completed successfully. Documentation, risk review, Definition of Done verification and Git integration remain pending. Actual hours not recorded. |
+
+
+
+
 
 
 
@@ -564,6 +684,64 @@ baseline to support the Sprint Retrospective.
 
 
 
+\### Schedule Deviation Review — 2026-12-07
+
+
+
+\*\*Identified deviation\*\*
+
+\- Sprint 2 activities continued beyond the initially planned
+
+&#x20; two-week duration.
+
+\- The original estimate was 70 working hours within
+
+&#x20; an available capacity of 72 hours.
+
+
+
+\*\*Impact\*\*
+
+\- The Sprint schedule was extended compared with the
+
+&#x20; initial plan.
+
+\- US-03 acceptance criteria were implemented and verified,
+
+&#x20; but documentation and Git integration remained incomplete.
+
+\- Actual working hours were not recorded reliably;
+
+&#x20; therefore, an effort overrun cannot be confirmed.
+
+
+
+\*\*Corrective actions\*\*
+
+\- Prioritised completion of the US-03 acceptance criteria.
+
+\- Completed automated testing and integration verification.
+
+\- Addressed external API failures through error handling
+
+&#x20; and a dedicated NUnit test.
+
+\- Continued with documentation, risk review and
+
+&#x20; Definition of Done verification before Git integration.
+
+
+
+\*\*Current assessment\*\*
+
+\- The original estimates remain unchanged for comparison.
+
+\- T3.8 and US-03 remain In Progress until all
+
+&#x20; Definition of Done criteria are satisfied.
+
+
+
 
 
 \## 10. Definition of Done
@@ -576,25 +754,29 @@ criteria have been verified.
 
 
 
+
+
 \### Functional Requirements
 
 
 
-\- \[ ] Tourism data for Gradara is retrieved from the updated external API.
+\- \[x] Tourism data for Gradara is retrieved from the updated external API.
 
-\- \[ ] API pagination is handled correctly for the selected content.
+\- \[x] API pagination is handled correctly for the selected content.
 
-\- \[ ] Retrieved data is validated and transformed.
+\- \[x] Retrieved data is validated and transformed.
 
-\- \[ ] Valid tourism records are stored in the local database.
+\- \[x] Valid tourism records are stored in the local database.
 
-\- \[ ] Repeated ingestion does not create duplicate records.
+\- \[x] Repeated ingestion does not create duplicate records.
 
-\- \[ ] Stored tourism content is accessible through backend endpoints.
+\- \[x] Stored tourism content is accessible through backend endpoints.
 
-\- \[ ] Authenticated users can view tourism content in the React application.
+\- \[x] Authenticated users can view tourism content in the React application.
 
-\- \[ ] Unauthenticated access to protected content is rejected.
+\- \[x] Unauthenticated access to protected content is rejected.
+
+
 
 
 
@@ -602,17 +784,17 @@ criteria have been verified.
 
 
 
-\- \[ ] US-03 acceptance criteria are verified.
+\- \[x] US-03 acceptance criteria are verified.
 
-\- \[ ] Relevant automated tests are implemented and passed.
+\- \[x] Relevant automated tests are implemented and passed.
 
-\- \[ ] API failures, missing values and invalid data are handled.
+\- \[x] API failures, missing values and invalid data are handled.
 
-\- \[ ] Backend build and tests pass.
+\- \[x] Backend build and tests pass.
 
-\- \[ ] Frontend ESLint and production build pass.
+\- \[x] Frontend ESLint and production build pass.
 
-\- \[ ] The registration, login and tourism content flow is verified.
+\- \[x] The registration, login and tourism content flow is verified.
 
 
 
@@ -620,13 +802,13 @@ criteria have been verified.
 
 
 
-\- \[ ] Sprint Backlog is updated with actual progress.
+\- \[x] Sprint Backlog is updated with actual progress.
 
-\- \[ ] Test results and relevant evidence are documented.
+\- \[x] Test results and relevant evidence are documented.
 
-\- \[ ] Risks and corrective actions are reviewed.
+\- \[x] Risks and corrective actions are reviewed.
 
-\- \[ ] Deviations from the Sprint Plan are recorded.
+\- \[x] Deviations from the Sprint Plan are recorded.
 
 \- \[ ] Formal Definition of Done checklist is verified before merge.
 

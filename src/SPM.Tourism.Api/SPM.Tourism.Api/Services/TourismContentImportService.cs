@@ -1,4 +1,4 @@
-﻿
+﻿using System.Text.Json;
 using SPM.Tourism.Api.Models;
 
 namespace SPM.Tourism.Api.Services;
@@ -7,13 +7,16 @@ public class TourismContentImportService
 {
     private readonly TourismApiService _apiService;
     private readonly TourismContentStorageService _storageService;
+    private readonly ILogger<TourismContentImportService> _logger;
 
     public TourismContentImportService(
         TourismApiService apiService,
-        TourismContentStorageService storageService)
+        TourismContentStorageService storageService,
+    ILogger<TourismContentImportService> logger)
     {
         _apiService = apiService;
         _storageService = storageService;
+        _logger = logger;
     }
 
     public async Task<int> ImportGradaraAsync()
@@ -30,8 +33,40 @@ public class TourismContentImportService
 
         foreach (string category in categories)
         {
-            // Retrieve all records for the category
-            var items = await _apiService.GetAllPagesAsync(category);
+
+            List<JsonElement> items;
+
+            try
+            {
+                // Retrieve all records for the category
+                items = await _apiService.GetAllPagesAsync(category);
+            }
+            catch (HttpRequestException ex)
+            {
+                _logger.LogWarning(ex, "API request failed for {Category}", category);
+                continue;
+            }
+            catch (TaskCanceledException ex)
+            {
+                _logger.LogWarning(ex, "API request timed out for {Category}", category);
+                continue;
+            }
+            catch (JsonException ex)
+            {
+                _logger.LogWarning(ex, "Invalid JSON for {Category}", category);
+                continue;
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning(ex, "Missing JSON field for {Category}", category);
+                continue;
+            }
+            catch (InvalidOperationException ex)
+            {
+                _logger.LogWarning(ex, "Unexpected JSON structure for {Category}", category);
+                continue;
+            }
+
 
             var contents = new List<TourismContent>();
 
