@@ -53,7 +53,15 @@ namespace SPM.Tourism.Api.Controllers
         [HttpGet("me")]
         public IActionResult GetCurrentUser()
         {
-            return Ok("Authenticated access granted.");
+            // Read the authenticated user's email
+            string? email = User.FindFirst(
+                System.Security.Claims.ClaimTypes.Email)?.Value;
+
+            if (string.IsNullOrEmpty(email))
+            {
+                return Unauthorized();
+            }
+            return Ok(new { email });
         }
     }
     
