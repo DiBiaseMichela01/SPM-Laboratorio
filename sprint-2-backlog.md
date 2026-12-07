@@ -30,7 +30,7 @@ and display tourism content to authenticated users.
 
 \- Estimated workload: 70 hours (preliminary)
 
-\- Status: In Progress
+\- Status: Done
 
 
 
@@ -42,7 +42,7 @@ and display tourism content to authenticated users.
 
 |---|---|---|---|---|
 
-| US-03 | Tourism Content | 3 | 5 | In Progress |
+| US-03 | Tourism Content | 3 | 5 | Done |
 
 
 
@@ -96,7 +96,7 @@ and activities.
 
 | T3.7 | Implement React tourism content display | 10 | Done |
 
-| T3.8 | Perform testing, integration checks and documentation | 10 | In Progress |
+| T3.8 | Perform testing, integration checks and documentation | 10 | Done |
 
 | \*\*Total\*\* | | \*\*70\*\* | |
 
@@ -174,9 +174,9 @@ and support regression testing.
 
 
 
-US-03 remains In Progress until React integration,
+US-03  was completed after React integration, automated
 
-automated testing and the Definition of Done are completed.
+testing and all Definition of Done criteria were verified.
 
 
 
@@ -554,6 +554,44 @@ partial completion during the Sprint.
 
 
 
+
+
+\### Sprint Progress Update — 2026-12-07
+
+
+
+| Indicator | Current Value |
+
+|---|---|
+
+| Completed User Stories | 1 (US-03) |
+
+| Completed Tasks | 8/8 |
+
+| Completed Story Points | 5 |
+
+| Remaining Story Points | 0 |
+
+| US-03 Status | Done |
+
+| Definition of Done | Satisfied |
+
+| Git Integration | PR #8 merged into main |
+
+
+
+All 5 Story Points were completed after US-03
+
+satisfied its acceptance criteria and Definition of Done.
+
+
+
+The original Sprint baseline remains unchanged.
+
+Actual working hours were not recorded reliably.
+
+
+
 \### Planned vs Actual Schedule — Sprint 2
 
 
@@ -736,9 +774,9 @@ baseline to support the Sprint Retrospective.
 
 \- The original estimates remain unchanged for comparison.
 
-\- T3.8 and US-03 remain In Progress until all
+\- T3.8 and US-03 were completed on 2026-12-07
 
-&#x20; Definition of Done criteria are satisfied.
+&#x20; after satisfying all Definition of Done criteria.
 
 
 
@@ -810,7 +848,7 @@ criteria have been verified.
 
 \- \[x] Deviations from the Sprint Plan are recorded.
 
-\- \[ ] Formal Definition of Done checklist is verified before merge.
+\- \[x] Formal Definition of Done checklist is verified before merge.
 
 
 
@@ -818,15 +856,15 @@ criteria have been verified.
 
 
 
-\- \[ ] Implementation changes are committed and pushed.
+\- \[x] Implementation changes are committed and pushed.
 
-\- \[ ] Pull Request is created and reviewed.
+\- \[x] Pull Request is created and reviewed.
 
-\- \[ ] All required pre-merge checks are satisfied.
+\- \[x] All required pre-merge checks are satisfied.
 
-\- \[ ] Pull Request is merged into main.
+\- \[x] Pull Request is merged into main.
 
-\- \[ ] Local main is synchronised after the merge.
+\- \[x] Local main is synchronised after the merge.
 
 
 
@@ -834,21 +872,241 @@ criteria have been verified.
 
 
 
-US-03 status: In Progress.
+US-03 status: Done.
 
 
 
-The checklist will be updated during Sprint execution.
+All acceptance criteria and Definition of Done requirements
+
+have been satisfied.
 
 
 
-The formal pre-merge verification must be completed before
+Pull Request #8 was merged into main on 2026-12-07,
 
-integrating the User Story into main.
+and the local main branch was synchronised successfully.
 
 
 
-Final Sprint Review and Sprint Retrospective will be
+The Sprint Review and Sprint Retrospective will be
 
-documented at the end of Sprint 2.
+documented before formally closing Sprint 2.
+
+
+
+
+
+\## 11. Sprint Review — 2026-12-07
+
+
+
+\### Sprint Goal Evaluation
+
+
+
+The Sprint Goal was achieved.
+
+
+
+Tourism content for Gradara was retrieved from the external
+
+API, validated, transformed and stored in SQLite.
+
+
+
+Authenticated users can browse the stored tourism content
+
+through the React application.
+
+
+
+\### Completed Product Increment
+
+
+
+\- US-03 — Tourism Content: Done (5 Story Points).
+
+\- All eight implementation tasks completed.
+
+\- Four tourism categories supported.
+
+\- 32 Gradara tourism records imported during verification.
+
+\- Automatic API pagination and duplicate handling implemented.
+
+\- JWT-protected tourism content endpoints implemented.
+
+\- React category filtering and tourism detail pages completed.
+
+\- External API failure handling implemented.
+
+
+
+\### Verification Results
+
+
+
+\- All 17 NUnit tests passed.
+
+\- Backend build completed successfully.
+
+\- Frontend ESLint and production build passed.
+
+\- Authenticated tourism browsing was verified manually.
+
+\- Definition of Done satisfied.
+
+\- Pull Request #8 merged into main.
+
+
+
+\### Sprint Outcome
+
+
+
+| Indicator | Result |
+
+|---|---|
+
+| Planned Story Points | 5 |
+
+| Completed Story Points | 5 |
+
+| Remaining Story Points | 0 |
+
+| User Stories Completed | 1/1 |
+
+| Sprint Goal | Achieved |
+
+
+
+\### Feedback and Follow-up
+
+
+
+The implemented functionality satisfies the US-03
+
+acceptance criteria.
+
+
+
+No additional stakeholder feedback was recorded during
+
+this individual project review.
+
+
+
+Further tourism recommendation features remain outside
+
+the scope of Sprint 2 and can be addressed in later Sprints.
+
+
+
+\## 12. Sprint Retrospective — 2026-12-07
+
+
+
+\### What Went Well
+
+
+
+\- All US-03 acceptance criteria were satisfied.
+
+\- The implementation was divided into eight manageable tasks.
+
+\- NUnit tests helped verify data validation, storage,
+
+&#x20; authentication and API integration.
+
+\- The React frontend was successfully integrated with
+
+&#x20; the JWT-protected backend.
+
+\- Risk mitigation improved the handling of external API failures.
+
+\- Git commits and the Pull Request supported integration
+
+&#x20; of the completed functionality into main.
+
+
+
+\### What Could Be Improved
+
+
+
+\- Sprint 2 exceeded its initially planned two-week duration.
+
+\- The initial capacity buffer was only 2 hours.
+
+\- Actual working hours were not recorded consistently,
+
+&#x20; preventing a reliable comparison with the 70-hour estimate.
+
+\- Integration testing and final documentation were completed
+
+&#x20; towards the end of the Sprint.
+
+\- External API changes introduced uncertainty in data retrieval.
+
+
+
+\### Lessons Learned
+
+
+
+\- Story Points should remain relative estimates rather than
+
+&#x20; being treated as fixed working hours.
+
+\- Testing should be integrated progressively throughout
+
+&#x20; implementation instead of being concentrated at the end.
+
+\- External dependencies require explicit risk responses.
+
+\- Monitoring should distinguish task completion, Story Point
+
+&#x20; completion and actual effort.
+
+
+
+\### Improvement Actions for Sprint 3
+
+
+
+| ID | Improvement Action |
+
+|---|---|
+
+| IA-01 | Record actual working hours for each development task. |
+
+| IA-02 | Review remaining work and risks regularly during the Sprint. |
+
+| IA-03 | Integrate relevant automated tests earlier in development. |
+
+| IA-04 | Reserve sufficient capacity for testing, documentation and Git integration. |
+
+| IA-05 | Review estimates when implementation complexity differs from initial assumptions. |
+
+
+
+\### Retrospective Outcome
+
+
+
+Sprint 2 achieved its functional objective and completed
+
+all 5 planned Story Points.
+
+
+
+The main improvement priority for Sprint 3 is more
+
+consistent effort tracking and earlier integration testing.
+
+
+
+The original Sprint 2 estimates remain unchanged
+
+to preserve the planning baseline.
 
