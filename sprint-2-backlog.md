@@ -464,6 +464,10 @@ partial completion during the Sprint.
 
 | 2026-11-30 | Day 6 - T3.6: Protected backend endpoints | Implemented TourismContentController with JWT-protected GET all and GET by ID endpoints; verified HTTP 200, 401 and 404 responses using PowerShell and curl | T3.6 completed. Backend build succeeded. Automated integration tests planned for T3.8. Actual hours not recorded. |
 
+| 2026-12-03 | T3.7 - React tourism content display | Imported 32 Gradara records; implemented automatic content loading, category-based display, high-resolution images and detail pages | T3.7 implementation progressed. Manual frontend checks performed. Actual hours not recorded. |
+
+| 2026-12-04 | T3.7 - UI improvements and integration | Implemented interactive category filtering, selected-category highlighting and All categories navigation; removed manual import and load buttons; committed and pushed changes (873103e) | Frontend implementation progressed. Final testing and Definition of Done verification pending. Actual hours not recorded. |
+
 
 
 
@@ -665,3 +669,4 @@ integrating the User Story into main.
 Final Sprint Review and Sprint Retrospective will be
 
 documented at the end of Sprint 2.
+
