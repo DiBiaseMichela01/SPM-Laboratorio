@@ -73,6 +73,46 @@ namespace SPM.Tourism.Api.Migrations
 
                     b.ToTable("Users");
                 });
+
+            modelBuilder.Entity("SPM.Tourism.Api.Models.UserPreferences", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Interests")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TimeAvailability")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TravelStyle")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserPreferences");
+                });
+
+            modelBuilder.Entity("SPM.Tourism.Api.Models.UserPreferences", b =>
+                {
+                    b.HasOne("SPM.Tourism.Api.Models.User", "User")
+                        .WithOne()
+                        .HasForeignKey("SPM.Tourism.Api.Models.UserPreferences", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
 #pragma warning restore 612, 618
         }
     }

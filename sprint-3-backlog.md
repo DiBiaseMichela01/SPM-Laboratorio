@@ -1,5 +1,3 @@
-
-
 \# Sprint 3 — Sprint Backlog
 
 
@@ -136,11 +134,11 @@ before confirming the Sprint commitment.
 
 |---|---|---:|---|
 
-| T4.1 | Define questionnaire questions and answer options | 4 | To Do |
+| T4.1 | Define questionnaire questions and answer options | 4 | Done |
 
-| T4.2 | Design user preferences data model and SQLite persistence | 6 | To Do |
+| T4.2 | Design user preferences data model and SQLite persistence | 6 | Done |
 
-| T4.3 | Implement preference profile generation from questionnaire answers | 6 | To Do |
+| T4.3 | Implement preference profile generation from questionnaire answers | 6 | In Progress |
 
 | T4.4 | Implement JWT-protected backend endpoints for user preferences | 8 | To Do |
 
@@ -165,6 +163,102 @@ It is preliminary and may be refined during Sprint Planning.
 The implementation will reuse the existing authentication,
 
 SQLite persistence and React application architecture.
+
+
+
+
+
+\#### T4.1 — Questionnaire Design
+
+
+
+The questionnaire collects three aspects of user preferences:
+
+
+
+1\. Tourism interests (multiple selection):
+
+&#x20;  - History and architecture
+
+&#x20;  - Art and museums
+
+&#x20;  - Nature and walking
+
+&#x20;  - Events and festivals
+
+&#x20;  - Theatre and cultural activities
+
+
+
+2\. Travel style (single selection):
+
+&#x20;  - Independent exploration
+
+&#x20;  - Guided or organised experiences
+
+&#x20;  - Both
+
+
+
+3\. Time availability (single selection):
+
+&#x20;  - A few hours
+
+&#x20;  - Half a day
+
+&#x20;  - A full day
+
+
+
+\### Interest Mapping
+
+
+
+| Interest | Available Tourism Typologies |
+
+|---|---|
+
+| History and architecture | Castello, Chiesa, Palazzo, Roccaforte, Torre |
+
+| Art and museums | Museo, Galleria, Mostra |
+
+| Nature and walking | Parco, A piedi |
+
+| Events and festivals | Festival, Cerimonia, Laboratorio, Manifestazione musicale |
+
+| Theatre and cultural activities | Teatro, Visita guidata |
+
+
+
+These mappings are preliminary project decisions based on
+
+the actual Typology values stored in the Gradara database.
+
+
+
+Some content may match more than one interest.
+
+Articles and other unmatched content remain eligible for
+
+fallback recommendations.
+
+
+
+Travel style may contribute to ranking when supported
+
+by available content information.
+
+
+
+Time availability will be stored in the user profile,
+
+but will not affect ranking without reliable visit-duration data.
+
+
+
+The questionnaire will produce a structured preference
+
+profile for use by the recommendation system.
 
 
 
