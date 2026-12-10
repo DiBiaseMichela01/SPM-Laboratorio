@@ -44,7 +44,7 @@ relevant matches are insufficient.
 
 
 
-\## 3. Candidate User Stories
+\## 3. Selected User Stories
 
 
 
@@ -52,7 +52,7 @@ relevant matches are insufficient.
 
 |---|---|---:|---|
 
-| US-04 | Preferences Questionnaire | 3 | To Do |
+| US-04 | Preferences Questionnaire | 3 | In Progress |
 
 | US-05 | Personalised Recommendations | 8 | To Do |
 
@@ -60,11 +60,13 @@ relevant matches are insufficient.
 
 
 
-These User Stories are candidates for Sprint 3.
+US-04 and US-05 were selected for Sprint 3
 
-The final Sprint scope will be confirmed after
+after Task Decomposition and capacity assessment.
 
-task decomposition and capacity assessment.
+The Sprint scope and estimated workload were
+
+confirmed during Sprint Planning.
 
 
 
@@ -138,7 +140,7 @@ before confirming the Sprint commitment.
 
 | T4.2 | Design user preferences data model and SQLite persistence | 6 | Done |
 
-| T4.3 | Implement preference profile generation from questionnaire answers | 6 | In Progress |
+| T4.3 | Implement preference profile generation from questionnaire answers | 6 | Done |
 
 | T4.4 | Implement JWT-protected backend endpoints for user preferences | 8 | To Do |
 
@@ -250,17 +252,25 @@ by available content information.
 
 
 
-Time availability will be stored in the user profile,
+Time availability will be stored in the user profile.
 
-but will not affect ranking without reliable visit-duration data.
+It may contribute to ranking when reliable duration
 
+data is available. Missing durations will not exclude
 
+tourism content from recommendations.
 
 The questionnaire will produce a structured preference
 
 profile for use by the recommendation system.
 
 
+
+T4.3 completed: Implemented `UserPreferencesRequest.cs` and `UserProfileService.cs` to transform questionnaire answers into a structured user profile. Verified with one successful NUnit test and backend compilation. Commit: `ede0eb1`.
+
+
+
+Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows the existing .NET architecture, Scrum task monitoring and the automated testing approach adopted in previous Sprints.
 
 
 
@@ -348,7 +358,7 @@ by 28 hours.
 
 
 
-A three-week Sprint is proposed to preserve both
+A three-week Sprint was selected to preserve both
 
 User Stories and the complete Sprint 3 objectives.
 
@@ -358,9 +368,9 @@ User Stories and the complete Sprint 3 objectives.
 
 \- Weekly availability: 36 hours.
 
-\- Proposed Sprint duration: 3 weeks.
+\- Confirmed Sprint duration: 3 weeks.
 
-\- Proposed capacity: 108 hours.
+\- Confirmed capacity: 108 hours.
 
 \- Estimated workload: 100 hours.
 
@@ -580,11 +590,11 @@ Actual working hours will be recorded for each task.
 
 |---|---:|---:|---|
 
-| T4.1 | 4 | - | To Do |
+| T4.1 | 4 | - | Done |
 
-| T4.2 | 6 | - | To Do |
+| T4.2 | 6 | - | Done |
 
-| T4.3 | 6 | - | To Do |
+| T4.3 | 6 | - | Done |
 
 | T4.4 | 8 | - | To Do |
 
@@ -624,7 +634,15 @@ estimated hours.
 
 |---|---|---|---|
 
-| - | Sprint Planning | In Progress | Planning baseline being defined. |
+| 08/12/2026 | US-04: Questionnaire design and data model | T4.1 and T4.2 completed; SQLite migration applied. | Defined questionnaire questions and answers; implemented the preferences data model using the existing .NET and SQLite architecture. |
+
+| 09/12/2026 | US-04: Preparation for profile generation | Integrated estimated tourism durations into the backend, SQLite database and React interface. | The EPPOI API provides estimated duration only for 3 Paths records (50, 60 and 90 minutes). Missing values are handled without inventing data. |
+
+| 10/12/2026 | US-04: Profile Vector Builder | T4.3 completed; backend compilation succeeded; 1 NUnit test passed. | Fixed the missing DataAnnotations import and resolved the executable file lock. Changes committed and pushed (`ede0eb1`). |
+
+
+
+
 
 
 
@@ -792,7 +810,7 @@ requirements have been verified.
 
 
 
-US-04 status: To Do.
+US-04 status: In Progress.
 
 US-05 status: To Do.
 
