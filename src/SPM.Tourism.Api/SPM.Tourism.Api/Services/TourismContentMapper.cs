@@ -41,6 +41,8 @@ public static class TourismContentMapper
             Description = CleanDescription(
               GetOptionalString(item, "description")),
             Typology = GetOptionalString(item, "typology"),
+	    EstimatedDurationMinutes = ParseDuration(
+    GetOptionalString(item, "estimatedDuration")),
             Municipality = "Gradara",
             Category = category,
             ImagePath = GetOptionalString(item, "imagePath")
@@ -84,4 +86,28 @@ public static class TourismContentMapper
             ? null
             : cleaned;
     }
+	private static int? ParseDuration(string? duration)
+{
+    if (string.IsNullOrWhiteSpace(duration))
+        return null;
+
+    int hours = 0;
+    int minutes = 0;
+
+    Match hourMatch = Regex.Match(
+        duration, @"(\d+)\s*or[ae]", RegexOptions.IgnoreCase);
+
+    Match minuteMatch = Regex.Match(
+        duration, @"(\d+)\s*minut[oi]", RegexOptions.IgnoreCase);
+
+    if (hourMatch.Success)
+        hours = int.Parse(hourMatch.Groups[1].Value);
+
+    if (minuteMatch.Success)
+        minutes = int.Parse(minuteMatch.Groups[1].Value);
+
+    int total = hours * 60 + minutes;
+
+    return total > 0 ? total : null;
+}
 }

@@ -30,6 +30,9 @@ namespace SPM.Tourism.Api.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("EstimatedDurationMinutes")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid>("ExternalId")
                         .HasColumnType("TEXT");
 
