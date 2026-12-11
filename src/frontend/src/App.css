@@ -523,6 +523,8 @@ main .app-logo {
     box-shadow: 0 4px 14px rgba(0, 60, 65, 0.08);
     text-align: left;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
 }
 
     .tourism-content-card:hover {
@@ -581,7 +583,7 @@ main .app-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 16px;
+    margin-top: auto;
     padding: 11px 22px;
     background-color: #14545a;
     color: #ffffff;
@@ -713,11 +715,7 @@ main .app-logo {
         justify-content: center;
     }
 }
-.tourism-detail-image {
-    width: 100%;
-    height: 380px;
-    object-fit: cover;
-}
+
 /* All categories button */
 .all-categories-button {
     display: inline-flex;
@@ -772,4 +770,239 @@ main .app-logo {
 .category-card:focus-visible {
     outline: 3px solid #14545a;
     outline-offset: 3px;
+}
+
+/* Preferences questionnaire */
+.preferences-page {
+    max-width: 980px;
+    margin: 30px auto;
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)), url('/gradara-hero.jpg') center/cover no-repeat;
+    box-shadow: 0 16px 36px rgba(20, 84, 90, 0.14);
+    color: #354c50;
+    text-align: left;
+}
+
+.preferences-page h2 {
+    margin: 24px 0 12px;
+    color: #14545a;
+    font-size: clamp(24px, 4vw, 32px);
+    text-align: center;
+}
+
+.preferences-page > p {
+    text-align: center;
+    color: #607679;
+    margin-bottom: 30px;
+}
+
+.preferences-page fieldset {
+    border: 1px solid #d5e6e2;
+    border-radius: 14px;
+    background: #f8fbfa;
+    margin: 0 0 24px;
+    padding: 22px;
+}
+
+.preferences-page legend {
+    color: #14545a;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+.preferences-page fieldset p {
+    margin: 0 0 16px;
+    color: #607679;
+    font-size: 14px;
+}
+
+.preferences-page fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    margin: 9px 0;
+    border: 1px solid #d9e7e3;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.preferences-page fieldset label:hover {
+    background: #eaf5f1;
+    border-color: #69aaa4;
+}
+
+.preferences-page fieldset label:has(input:checked) {
+    background: #e0f0e9;
+    border-color: #14545a;
+    color: #14545a;
+    font-weight: 600;
+}
+
+.preferences-page input[type="checkbox"],
+.preferences-page input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #14545a;
+    flex-shrink: 0;
+}
+
+.preferences-page button {
+    border: 1px solid #14545a;
+    border-radius: 25px;
+    background: #14545a;
+    color: white;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.preferences-page button:hover {
+    background: #1c7075;
+}
+
+.preferences-page button:focus-visible,
+.preferences-page input:focus-visible {
+    outline: 3px solid #68b7b4;
+    outline-offset: 3px;
+}
+
+.preferences-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.preferences-page form > button {
+    display: block;
+    margin: 24px auto 0;
+    min-width: 220px;
+}
+
+.preferences-page [role="status"] {
+    color: #14545a;
+    text-align: center;
+    font-weight: 600;
+}
+
+.preferences-page [role="alert"] {
+    color: #b42318;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Responsive questionnaire */
+@media (max-width: 600px) {
+    .preferences-page {
+        margin: 16px;
+        padding: 22px 16px;
+    }
+
+    .preferences-page fieldset {
+        padding: 16px 12px;
+    }
+
+    .preferences-page fieldset label {
+        padding: 12px;
+    }
+
+    .preferences-page form > button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+/* Preferences button inside profile dropdown */
+.preferences-menu-button {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border: 1px solid #b9d9d3;
+    border-radius: 14px;
+    background: #e4f2ef;
+    color: #14545a;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+
+/* Back to homepage button */
+.preferences-page > .preferences-back-button {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 28px;
+    padding: 12px 24px;
+    background: #14545a;
+    color: #ffffff;
+    border: 1px solid #14545a;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20, 84, 90, 0.18);
+    transition: all 0.2s ease;
+}
+
+
+    .preferences-page > .preferences-back-button:hover {
+        background: #1c7075;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(20, 84, 90, 0.25);
+    }
+
+.preferences-back-button:focus-visible {
+    outline: 3px solid #68b7b4;
+    outline-offset: 3px;
+}
+
+/* Profile dropdown layout */
+.header-profile .profile-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* My preferences button */
+    .header-profile .profile-dropdown .preferences-menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 16px;
+        margin: 0;
+        border: 1px solid #14545a;
+        border-radius: 12px;
+        background: #14545a;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .header-profile .profile-dropdown .preferences-menu-button:hover {
+            background: #1c7075;
+        }
+
+.header-profile .profile-dropdown .preferences-menu-button svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+/* Keep Logout below My preferences */
+    .header-profile .profile-dropdown .logout-button {
+        width: 100%;
+        color: #14545a;
 }

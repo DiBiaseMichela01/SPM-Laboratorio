@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import TourismDetail from "./TourismDetail";
+import PreferencesQuestionnaire from "./PreferencesQuestionnaire";
 function HomePage({ authToken, onLogout }) {
   const [userEmail, setUserEmail] = useState("");
   const [tourismContents, setTourismContents] = useState([]);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
+  const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [selectedContent, setSelectedContent] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
   useEffect(() => {
@@ -62,6 +64,15 @@ function HomePage({ authToken, onLogout }) {
     loadTourismContents();
   }, [authToken]);
 
+  if (showQuestionnaire) {
+    return (
+      <PreferencesQuestionnaire
+        authToken={authToken}
+        onBack={() => setShowQuestionnaire(false)}
+      />
+    );
+  }
+
   if (selectedContent) {
     return (
       <TourismDetail
@@ -100,6 +111,16 @@ function HomePage({ authToken, onLogout }) {
           </button>
           {isProfileMenuOpen && (
             <div className="profile-dropdown">
+              <button
+              type="button"
+              className="preferences-menu-button"              
+                onClick={() => {
+                  setShowQuestionnaire(true);
+                  setIsProfileMenuOpen(false);
+                }}
+              >
+                My preferences
+              </button>
               <button
                 type="button"
                 className="logout-button"
