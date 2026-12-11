@@ -142,7 +142,7 @@ before confirming the Sprint commitment.
 
 | T4.3 | Implement preference profile generation from questionnaire answers | 6 | Done |
 
-| T4.4 | Implement JWT-protected backend endpoints for user preferences | 8 | To Do |
+| T4.4 | Implement JWT-protected backend endpoints for user preferences | 8 | Done |
 
 | T4.5 | Implement React preferences questionnaire | 8 | To Do |
 
@@ -596,7 +596,7 @@ Actual working hours will be recorded for each task.
 
 | T4.3 | 6 | - | Done |
 
-| T4.4 | 8 | - | To Do |
+| T4.4 | 8 | - | Done |
 
 | T4.5 | 8 | - | To Do |
 
@@ -635,10 +635,10 @@ estimated hours.
 |---|---|---|---|
 
 | 08/12/2026 | US-04: Questionnaire design and data model | T4.1 and T4.2 completed; SQLite migration applied. | Defined questionnaire questions and answers; implemented the preferences data model using the existing .NET and SQLite architecture. |
-
 | 09/12/2026 | US-04: Preparation for profile generation | Integrated estimated tourism durations into the backend, SQLite database and React interface. | The EPPOI API provides estimated duration only for 3 Paths records (50, 60 and 90 minutes). Missing values are handled without inventing data. |
-
 | 10/12/2026 | US-04: Profile Vector Builder | T4.3 completed; backend compilation succeeded; 1 NUnit test passed. | Fixed the missing DataAnnotations import and resolved the executable file lock. Changes committed and pushed (`ede0eb1`). |
+| 11/12/2026 | US-04: JWT-protected user preferences endpoints | T4.4 completed; POST and GET endpoints implemented and backend compilation succeeded. | Verified unauthorised access (401), preference creation, retrieval and update (200), and invalid empty interests (400). Changes committed and pushed (`f579e02`). |
+
 
 
 
