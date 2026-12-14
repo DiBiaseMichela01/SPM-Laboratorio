@@ -52,7 +52,7 @@ relevant matches are insufficient.
 
 |---|---|---:|---|
 
-| US-04 | Preferences Questionnaire | 3 | In Progress |
+| US-04 | Preferences Questionnaire | 3 | Done |
 
 | US-05 | Personalised Recommendations | 8 | To Do |
 
@@ -146,7 +146,7 @@ before confirming the Sprint commitment.
 
 | T4.5 | Implement React preferences questionnaire | 8 | Done |
 
-| T4.6 | Perform automated testing and integration verification | 6 | To Do |
+| T4.6 | Perform automated testing and integration verification | 6 | Done |
 
 | \*\*Total\*\* | | \*\*38\*\* | |
 
@@ -271,7 +271,13 @@ T4.3 completed: Implemented `UserPreferencesRequest.cs` and `UserProfileService.
 
 T4.5 completed: Implemented `PreferencesQuestionnaire.jsx` and integrated it into `HomePage.jsx` to allow authenticated users to complete the preferences questionnaire. Implemented loading and saving of preferences through the existing JWT-protected backend endpoints. Updated `App.css` to provide a consistent questionnaire layout and navigation interface. Changes committed and pushed (`e9af2fe`).
 
-The React implementation follows the existing application architecture. Automated testing and complete frontend-backend integration verification remain planned under T4.6.
+
+The React implementation follows the existing application architecture. Testing and integration verification were subsequently completed under T4.6.
+
+
+T4.6 completed (14/12/2026): Verified the React frontend with a successful production build (`npm run build`) and ESLint (`npm run lint`). Backend compilation succeeded and all 18 NUnit tests passed (`dotnet test`). Manual frontend-backend integration verification confirmed successful preference saving and retrieval after returning to the homepage and reopening the questionnaire.
+
+The implementation and integration checks were completed successfully. No test failures were reported.
 
 
 Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows the existing .NET architecture, Scrum task monitoring and the automated testing approach adopted in previous Sprints.
@@ -604,7 +610,7 @@ Actual working hours will be recorded for each task.
 
 | T4.5 | 8 | - | Done |
 
-| T4.6 | 6 | - | To Do |
+| T4.6 | 6 | - | Done |
 
 | T5.1 | 8 | - | To Do |
 
@@ -643,6 +649,8 @@ estimated hours.
 | 10/12/2026 | US-04: Profile Vector Builder | T4.3 completed; backend compilation succeeded; 1 NUnit test passed. | Fixed the missing DataAnnotations import and resolved the executable file lock. Changes committed and pushed (`ede0eb1`). |
 | 11/12/2026 | US-04: JWT-protected user preferences endpoints | T4.4 completed; POST and GET endpoints implemented and backend compilation succeeded. | Verified unauthorised access (401), preference creation, retrieval and update (200), and invalid empty interests (400). Changes committed and pushed (`f579e02`). |
 | 11/12/2026 | US-04: React preferences questionnaire | T4.5 completed; questionnaire implemented and integrated into the React homepage. | Implemented preference selection, loading and saving through the existing API; updated questionnaire styling and navigation. Changes committed and pushed (`e9af2fe`). Automated testing and complete integration verification remain under T4.6. |
+| 14/12/2026 | US-04: Automated testing and integration verification | T4.6 completed; frontend build and ESLint passed, backend compilation succeeded and all 18 NUnit tests passed. | Manual integration verification confirmed successful saving and retrieval of user preferences after reopening the questionnaire. No test failures were reported. |
+
 
 
 
@@ -669,9 +677,16 @@ Initial baseline:
 Progress observations will be recorded during the Sprint.
 
 Historical values will not be reconstructed using
-
 invented data.
 
+### Progress Update — 14/12/2026
+
+- Completed User Stories: 1 (US-04).
+- Completed Story Points: 3.
+- Remaining Story Points: 8.
+- US-05 remains To Do.
+
+US-04 was completed after successful automated tests and frontend-backend integration verification. The remaining Sprint effort concerns US-05 — Personalised Recommendations.
 
 
 \### Risk Monitoring
@@ -724,15 +739,15 @@ requirements have been verified.
 
 
 
-\- \[ ] Authenticated users can complete the questionnaire.
+\- \[x] Authenticated users can complete the questionnaire.
 
-\- \[ ] Questionnaire answers are validated.
+\- \[x] Questionnaire answers are validated.
 
-\- \[ ] Answers are transformed into a preference profile vector.
+\- \[x] Answers are transformed into a preference profile vector.
 
-\- \[ ] User preferences are stored in SQLite.
+\- \[x] User preferences are stored in SQLite.
 
-\- \[ ] Saved preferences can be retrieved for the authenticated user.
+\- \[x] Saved preferences can be retrieved for the authenticated user.
 
 \- \[x] The questionnaire is integrated into the React application.
 
@@ -762,19 +777,19 @@ requirements have been verified.
 
 
 
-\- \[ ] Relevant NUnit automated tests are implemented and passed.
+\- \[x] Relevant NUnit automated tests are implemented and passed.
 
-\- \[ ] Questionnaire validation and profile generation are tested.
+\- \[x] Questionnaire validation and profile generation are tested.
 
 \- \[ ] Recommendation scoring and ordering are tested.
 
 \- \[ ] Fallback behaviour is tested.
 
-\- \[ ] Backend compilation succeeds.
+\- \[x] Backend compilation succeeds.
 
-\- \[ ] Frontend ESLint and production build succeed.
+\- \[x] Frontend ESLint and production build succeed.
 
-\- \[ ] Manual frontend-backend integration checks succeed.
+\- \[x] Manual frontend-backend integration checks succeed.
 
 \- \[ ] Sprint 3 demo scenarios are verified.
 
@@ -784,7 +799,7 @@ requirements have been verified.
 
 
 
-\- \[ ] Sprint Backlog reflects actual task progress.
+\- \[x] Sprint Backlog reflects actual task progress.
 
 \- \[ ] Actual working hours are recorded when available.
 
@@ -816,7 +831,7 @@ requirements have been verified.
 
 
 
-US-04 status: In Progress.
+US-04 status: Done.
 
 US-05 status: To Do.
 
