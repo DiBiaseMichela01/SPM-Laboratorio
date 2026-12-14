@@ -294,7 +294,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 | T5.1 | Define recommendation ranking rules and weights | 8 | Done |
 
-| T5.2 | Retrieve user preference profile and tourism content | 6 | To Do |
+| T5.2 | Retrieve user preference profile and tourism content | 6 | Done |
 
 | T5.3 | Implement preference-based relevance scoring | 12 | To Do |
 
@@ -634,7 +634,7 @@ Actual working hours will be recorded for each task.
 
 | T5.1 | 8 | - | Done |
 
-| T5.2 | 6 | - | To Do |
+| T5.2 | 6 | - | Done |
 
 | T5.3 | 12 | - | To Do |
 
@@ -671,8 +671,7 @@ estimated hours.
 | 11/12/2026 | US-04: React preferences questionnaire | T4.5 completed; questionnaire implemented and integrated into the React homepage. | Implemented preference selection, loading and saving through the existing API; updated questionnaire styling and navigation. Changes committed and pushed (`e9af2fe`). Automated testing and complete integration verification remain under T4.6. |
 | 14/12/2026 | US-04: Automated testing and integration verification | T4.6 completed; frontend build and ESLint passed, backend compilation succeeded and all 18 NUnit tests passed. | Manual integration verification confirmed successful saving and retrieval of user preferences after reopening the questionnaire. No test failures were reported. |
 | 14/12/2026 | US-05: Recommendation ranking design | T5.1 completed; initial ranking rules and relevance weights defined. | Reused the US-04 preference profile and T4.1 Interest Mapping. Defined deterministic scoring, alphabetical tie-breaking and handling of missing content attributes. Implementation remains planned under T5.3. |
-
-
+| 14/12/2026 | US-05: Recommendation data retrieval | T5.2 completed; implemented `RecommendationDataService` to retrieve user preferences and stored tourism content from SQLite using asynchronous Entity Framework Core queries with `AsNoTracking()`. | Registered the service in `Program.cs` using scoped dependency injection. Backend solution compiled successfully. Changes committed and pushed to GitHub (`1c08800`). Recommendation scoring and automated functional testing remain planned under T5.3 and T5.7. |
 
 
 
