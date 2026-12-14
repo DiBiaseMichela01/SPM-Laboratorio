@@ -63,6 +63,9 @@ builder.Services.AddScoped<AuthService>();
 // Register the user profile service
 builder.Services.AddScoped<UserProfileService>();
 
+// Register the recommendation data service
+builder.Services.AddScoped<RecommendationDataService>();
+
 // Register the service for retrieving external tourism data
 builder.Services.AddScoped<TourismContentStorageService>();
 
