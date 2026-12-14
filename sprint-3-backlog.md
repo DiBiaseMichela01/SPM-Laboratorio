@@ -292,7 +292,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 |---|---|---:|---|
 
-| T5.1 | Define recommendation ranking rules and weights | 8 | To Do |
+| T5.1 | Define recommendation ranking rules and weights | 8 | Done |
 
 | T5.2 | Retrieve user preference profile and tourism content | 6 | To Do |
 
@@ -333,6 +333,26 @@ The estimate is preliminary and will be reviewed
 against the available Sprint capacity.
 
 
+
+#### T5.1 — Recommendation Ranking Rules
+
+The recommendation system will reuse the preference profile generated in US-04 and the tourism content imported during Sprint 2.
+
+Ranking rules:
+
+- User interests are retrieved from the existing `UserPreferences` profile and deserialised from JSON.
+- Interests are matched against `TourismContent.Typology` using the Interest Mapping defined in T4.1.
+- Each matching interest contributes 10 points to the relevance score. Multiple matches are cumulative.
+- Missing or unmatched typologies contribute 0 points without causing errors.
+- Results are ordered by descending relevance score, then alphabetically by content name.
+- `TravelStyle` and `TimeAvailability` remain part of the user profile but do not contribute additional points in the initial ranking strategy because the required content attributes are incomplete.
+- Missing estimated durations do not penalise or exclude tourism content.
+- Unmatched content remains eligible for fallback recommendations, to be implemented under T5.4.
+
+The ranking rules are deterministic and can be verified using different user profiles. The scoring implementation is planned under T5.3, while automated verification is planned under T5.7.
+
+
+T5.1 completed (14/12/2026): Defined the initial recommendation ranking rules based on the preference profile implemented in US-04 and the Interest Mapping established in T4.1. Established deterministic relevance scoring, alphabetical tie-breaking and handling of missing content attributes. Scoring implementation and automated verification remain planned under T5.3 and T5.7.
 
 
 
@@ -612,7 +632,7 @@ Actual working hours will be recorded for each task.
 
 | T4.6 | 6 | - | Done |
 
-| T5.1 | 8 | - | To Do |
+| T5.1 | 8 | - | Done |
 
 | T5.2 | 6 | - | To Do |
 
@@ -650,10 +670,7 @@ estimated hours.
 | 11/12/2026 | US-04: JWT-protected user preferences endpoints | T4.4 completed; POST and GET endpoints implemented and backend compilation succeeded. | Verified unauthorised access (401), preference creation, retrieval and update (200), and invalid empty interests (400). Changes committed and pushed (`f579e02`). |
 | 11/12/2026 | US-04: React preferences questionnaire | T4.5 completed; questionnaire implemented and integrated into the React homepage. | Implemented preference selection, loading and saving through the existing API; updated questionnaire styling and navigation. Changes committed and pushed (`e9af2fe`). Automated testing and complete integration verification remain under T4.6. |
 | 14/12/2026 | US-04: Automated testing and integration verification | T4.6 completed; frontend build and ESLint passed, backend compilation succeeded and all 18 NUnit tests passed. | Manual integration verification confirmed successful saving and retrieval of user preferences after reopening the questionnaire. No test failures were reported. |
-
-
-
-
+| 14/12/2026 | US-05: Recommendation ranking design | T5.1 completed; initial ranking rules and relevance weights defined. | Reused the US-04 preference profile and T4.1 Interest Mapping. Defined deterministic scoring, alphabetical tie-breaking and handling of missing content attributes. Implementation remains planned under T5.3. |
 
 
 
