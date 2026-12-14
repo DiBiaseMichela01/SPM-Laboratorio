@@ -144,7 +144,7 @@ before confirming the Sprint commitment.
 
 | T4.4 | Implement JWT-protected backend endpoints for user preferences | 8 | Done |
 
-| T4.5 | Implement React preferences questionnaire | 8 | To Do |
+| T4.5 | Implement React preferences questionnaire | 8 | Done |
 
 | T4.6 | Perform automated testing and integration verification | 6 | To Do |
 
@@ -268,6 +268,10 @@ profile for use by the recommendation system.
 
 T4.3 completed: Implemented `UserPreferencesRequest.cs` and `UserProfileService.cs` to transform questionnaire answers into a structured user profile. Verified with one successful NUnit test and backend compilation. Commit: `ede0eb1`.
 
+
+T4.5 completed: Implemented `PreferencesQuestionnaire.jsx` and integrated it into `HomePage.jsx` to allow authenticated users to complete the preferences questionnaire. Implemented loading and saving of preferences through the existing JWT-protected backend endpoints. Updated `App.css` to provide a consistent questionnaire layout and navigation interface. Changes committed and pushed (`e9af2fe`).
+
+The React implementation follows the existing application architecture. Automated testing and complete frontend-backend integration verification remain planned under T4.6.
 
 
 Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows the existing .NET architecture, Scrum task monitoring and the automated testing approach adopted in previous Sprints.
@@ -598,7 +602,7 @@ Actual working hours will be recorded for each task.
 
 | T4.4 | 8 | - | Done |
 
-| T4.5 | 8 | - | To Do |
+| T4.5 | 8 | - | Done |
 
 | T4.6 | 6 | - | To Do |
 
@@ -638,6 +642,8 @@ estimated hours.
 | 09/12/2026 | US-04: Preparation for profile generation | Integrated estimated tourism durations into the backend, SQLite database and React interface. | The EPPOI API provides estimated duration only for 3 Paths records (50, 60 and 90 minutes). Missing values are handled without inventing data. |
 | 10/12/2026 | US-04: Profile Vector Builder | T4.3 completed; backend compilation succeeded; 1 NUnit test passed. | Fixed the missing DataAnnotations import and resolved the executable file lock. Changes committed and pushed (`ede0eb1`). |
 | 11/12/2026 | US-04: JWT-protected user preferences endpoints | T4.4 completed; POST and GET endpoints implemented and backend compilation succeeded. | Verified unauthorised access (401), preference creation, retrieval and update (200), and invalid empty interests (400). Changes committed and pushed (`f579e02`). |
+| 11/12/2026 | US-04: React preferences questionnaire | T4.5 completed; questionnaire implemented and integrated into the React homepage. | Implemented preference selection, loading and saving through the existing API; updated questionnaire styling and navigation. Changes committed and pushed (`e9af2fe`). Automated testing and complete integration verification remain under T4.6. |
+
 
 
 
@@ -728,7 +734,7 @@ requirements have been verified.
 
 \- \[ ] Saved preferences can be retrieved for the authenticated user.
 
-\- \[ ] The questionnaire is integrated into the React application.
+\- \[x] The questionnaire is integrated into the React application.
 
 
 
@@ -794,7 +800,7 @@ requirements have been verified.
 
 
 
-\- \[ ] Implementation changes are committed and pushed.
+\- \[x] Implementation changes are committed and pushed.
 
 \- \[ ] Pull Request is created and reviewed.
 
