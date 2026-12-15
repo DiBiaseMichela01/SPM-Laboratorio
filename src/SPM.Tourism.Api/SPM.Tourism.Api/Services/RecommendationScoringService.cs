@@ -53,6 +53,29 @@ namespace SPM.Tourism.Api.Services
                 .ToList();
         }
 
+	
+        // Add fallback content when relevant matches are insufficient
+        public List<TourismContent> ApplyFallback(
+            List<TourismContent> contents,
+            List<string> interests,
+            int maxResults = 10)
+        {
+            if (maxResults <= 0)
+            {
+                return new List<TourismContent>();
+            }
+
+            List<TourismContent> rankedContents = RankContents(contents, interests);
+
+            return rankedContents
+                .Where(content => CalculateScore(content, interests) > 0)
+                .Concat(rankedContents.Where(content => CalculateScore(content, interests) == 0))
+                .Take(maxResults)
+                .ToList();
+        }
+
+
+
     }
 }
 
