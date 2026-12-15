@@ -66,6 +66,9 @@ builder.Services.AddScoped<UserProfileService>();
 // Register the recommendation data service
 builder.Services.AddScoped<RecommendationDataService>();
 
+// Register the recommendation scoring service
+builder.Services.AddScoped<RecommendationScoringService>();
+
 // Register the service for retrieving external tourism data
 builder.Services.AddScoped<TourismContentStorageService>();
 
