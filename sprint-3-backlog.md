@@ -302,7 +302,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 | T5.5 | Implement JWT-protected recommendation endpoint | 8 | Done |
 
-| T5.6 | Integrate personalised recommendations into React homepage | 10 | To Do |
+| T5.6 | Integrate personalised recommendations into React homepage | 10 | Done |
 
 | T5.7 | Perform automated tests and verify two different user profiles | 10 | To Do |
 
@@ -642,7 +642,7 @@ Actual working hours will be recorded for each task.
 
 | T5.5 | 8 | - | Done |
 
-| T5.6 | 10 | - | To Do |
+| T5.6 | 10 | - | Done |
 
 | T5.7 | 10 | - | To Do |
 
@@ -675,6 +675,7 @@ estimated hours.
 | 15/12/2026 | US-05: Preference-based relevance scoring and ranking | T5.3 completed; implemented `RecommendationScoringService` with the Interest Mapping defined in T4.1. Added `CalculateScore()` to assign 10 points for each matching user interest and `RankContents()` to sort tourism content by descending relevance score and alphabetically when scores are equal. | Handled missing or unmatched typologies without errors, avoiding penalties for unavailable content attributes. Registered the service in `Program.cs` using scoped dependency injection. Backend solution compiled successfully. Changes committed and pushed to GitHub (`5faf06d`). Automated scoring and ranking tests remain planned under T5.7. |
 | 15/12/2026 | US-05: Fallback recommendation strategy | T5.4 completed; implemented `ApplyFallback()` in `RecommendationScoringService` to supplement personalised recommendations with unmatched tourism content when relevant results are insufficient. | Reused the existing scoring and ranking logic to prioritise matching content and include generic items up to a maximum of 10 results. Backend solution compiled successfully. Changes committed and pushed to GitHub (`5d73f00`). Automated fallback verification remains planned under T5.7. |
 | 16/12/2026 | US-05: JWT-protected recommendation endpoint | T5.5 completed; implemented `RecommendationsController` with authenticated GET `/api/Recommendations`, retrieval of user preferences and tourism content, interest deserialisation, relevance ranking and fallback recommendations. | Verified unauthorised access (401) and authenticated access (200) using the JWT managed by the React application. The endpoint returned 10 recommendations from 32 available tourism records. Backend compilation succeeded and all 18 existing NUnit tests passed. Changes committed and pushed to GitHub (`01f93e4`). Dedicated recommendation tests remain planned under T5.7. |
+| 17/12/2026 | US-05: React homepage integration | T5.6 completed; integrated personalised recommendations into `HomePage.jsx` using the existing JWT-protected recommendation endpoint. Implemented a responsive horizontal carousel with navigation arrows, tourism images and `Read more` buttons. | Preserved the existing tourism categories and browsing functionality. Fixed the automatic refresh of recommendations after updating questionnaire preferences, without requiring logout or page reload. React production build (`npm run build`) and ESLint (`npm run lint`) passed. Changes committed and pushed to GitHub (`b588359`). Automated recommendation tests remain planned under T5.7. |
 
 
 
