@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import TourismDetail from "./TourismDetail";
 import PreferencesQuestionnaire from "./PreferencesQuestionnaire";
 function HomePage({ authToken, onLogout }) {
   const [userEmail, setUserEmail] = useState("");
   const [tourismContents, setTourismContents] = useState([]);
+  const [recommendations, setRecommendations] = useState([]);
+  const [preferencesVersion, setPreferencesVersion] = useState(0);
+  const recommendationsRef = useRef(null);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [selectedContent, setSelectedContent] = useState(null);
@@ -64,11 +67,44 @@ function HomePage({ authToken, onLogout }) {
     loadTourismContents();
   }, [authToken]);
 
+  useEffect(() => {
+    async function loadRecommendations() {
+      if (!authToken) return;
+
+      try {
+        const response = await fetch(
+          "https://localhost:7067/api/Recommendations",
+          {
+            headers: {
+              Authorization: `Bearer ${authToken}`,
+            },
+          },
+        );
+
+        console.log("Recommendations HTTP status:", response.status);
+
+        if (response.ok) {
+          const data = await response.json();
+          setRecommendations(data);
+        } else {
+          console.error("Recommendations loading failed:", response.status);
+        }
+      } catch (error) {
+        console.error("Recommendations request failed:", error);
+      }
+    }
+
+    loadRecommendations();
+  }, [authToken, preferencesVersion]);
+
   if (showQuestionnaire) {
     return (
       <PreferencesQuestionnaire
         authToken={authToken}
-        onBack={() => setShowQuestionnaire(false)}
+        onBack={() => {
+          setShowQuestionnaire(false);
+          setPreferencesVersion((version) => version + 1);
+        }}
       />
     );
   }
@@ -112,8 +148,8 @@ function HomePage({ authToken, onLogout }) {
           {isProfileMenuOpen && (
             <div className="profile-dropdown">
               <button
-              type="button"
-              className="preferences-menu-button"              
+                type="button"
+                className="preferences-menu-button"
                 onClick={() => {
                   setShowQuestionnaire(true);
                   setIsProfileMenuOpen(false);
@@ -140,6 +176,75 @@ function HomePage({ authToken, onLogout }) {
         <h2>Discover Gradara</h2>
         <p>Explore places, events, paths and articles.</p>
       </div>
+
+      {recommendations.length > 0 && (
+        <section className="tourism-content-section">
+          <h2>Recommended for you</h2>
+          <p>Discover places and experiences based on your interests.</p>
+
+          <div className="recommendations-controls">
+            <button
+              type="button"
+              className="recommendations-arrow"
+              aria-label="Previous recommendations"
+              onClick={() =>
+                recommendationsRef.current?.scrollBy({
+                  left: -recommendationsRef.current.clientWidth,
+                  behavior: "smooth",
+                })
+              }
+            >
+              ←
+            </button>
+
+            <button
+              type="button"
+              className="recommendations-arrow"
+              aria-label="Next recommendations"
+              onClick={() =>
+                recommendationsRef.current?.scrollBy({
+                  left: recommendationsRef.current.clientWidth,
+                  behavior: "smooth",
+                })
+              }
+            >
+              →
+            </button>
+          </div>
+
+          <div
+            ref={recommendationsRef}
+            className="tourism-content-grid recommendations-carousel"
+          >
+            {recommendations.map((content) => (
+              <article key={content.id} className="tourism-content-card">
+                {content.imagePath && (
+                  <img
+                    src={`https://eppoi.io${content.imagePath.replace("primary-thumb-", "primary-")}`}
+                    alt={content.name}
+                    className="tourism-content-image"
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
+
+                <h3>{content.name}</h3>
+                <p>{content.typology}</p>
+
+                <button
+                  type="button"
+                  className="tourism-read-more"
+                  onClick={() => setSelectedContent(content)}
+                >
+                  Read more
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="home-categories">
         <h2>Explore by category</h2>

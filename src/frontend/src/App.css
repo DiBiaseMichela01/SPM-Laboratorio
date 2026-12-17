@@ -989,6 +989,40 @@ main .app-logo {
         cursor: pointer;
     }
 
+/* Horizontal recommendations carousel */
+.recommendations-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 20px;
+  scrollbar-width: none;
+}
+
+.recommendations-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.recommendations-carousel .tourism-content-card {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+  .recommendations-carousel .tourism-content-card {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .recommendations-carousel .tourism-content-card {
+    flex-basis: 85%;
+  }
+}
+
+
         .header-profile .profile-dropdown .preferences-menu-button:hover {
             background: #1c7075;
         }
@@ -1005,4 +1039,37 @@ main .app-logo {
     .header-profile .profile-dropdown .logout-button {
         width: 100%;
         color: #14545a;
+}
+
+/* Recommendations navigation */
+.recommendations-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.recommendations-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d5e0dc;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #174e49;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.recommendations-arrow:hover {
+  background: #eaf3f0;
+  transform: scale(1.05);
+}
+
+.recommendations-arrow:focus-visible {
+  outline: 2px solid #174e49;
+  outline-offset: 3px;
 }
