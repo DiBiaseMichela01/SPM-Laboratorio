@@ -54,7 +54,7 @@ relevant matches are insufficient.
 
 | US-04 | Preferences Questionnaire | 3 | Done |
 
-| US-05 | Personalised Recommendations | 8 | To Do |
+| US-05 | Personalised Recommendations | 8 | Done |
 
 | \*\*Total\*\* | | \*\*11\*\* | |
 
@@ -304,7 +304,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 | T5.6 | Integrate personalised recommendations into React homepage | 10 | Done |
 
-| T5.7 | Perform automated tests and verify two different user profiles | 10 | To Do |
+| T5.7 | Perform automated tests and verify two different user profiles | 10 | Done |
 
 | \*\*Total\*\* | | \*\*62\*\* | |
 
@@ -349,10 +349,11 @@ Ranking rules:
 - Missing estimated durations do not penalise or exclude tourism content.
 - Unmatched content remains eligible for fallback recommendations, to be implemented under T5.4.
 
-The ranking rules are deterministic and can be verified using different user profiles. The scoring implementation is planned under T5.3, while automated verification is planned under T5.7.
+
+The ranking rules are deterministic and have been verified using different user profiles. The scoring implementation was completed under T5.3, while automated verification was completed under T5.7.
 
 
-T5.1 completed (14/12/2026): Defined the initial recommendation ranking rules based on the preference profile implemented in US-04 and the Interest Mapping established in T4.1. Established deterministic relevance scoring, alphabetical tie-breaking and handling of missing content attributes. Scoring implementation and automated verification remain planned under T5.3 and T5.7.
+T5.1 completed (14/12/2026): Defined the initial recommendation ranking rules based on the preference profile implemented in US-04 and the Interest Mapping established in T4.1. Established deterministic relevance scoring, alphabetical tie-breaking and handling of missing content attributes.  Scoring implementation was subsequently completed under T5.3, and automated verification was completed under T5.7.
 
 
 
@@ -644,7 +645,7 @@ Actual working hours will be recorded for each task.
 
 | T5.6 | 10 | - | Done |
 
-| T5.7 | 10 | - | To Do |
+| T5.7 | 10 | - | Done |
 
 
 
@@ -676,6 +677,8 @@ estimated hours.
 | 15/12/2026 | US-05: Fallback recommendation strategy | T5.4 completed; implemented `ApplyFallback()` in `RecommendationScoringService` to supplement personalised recommendations with unmatched tourism content when relevant results are insufficient. | Reused the existing scoring and ranking logic to prioritise matching content and include generic items up to a maximum of 10 results. Backend solution compiled successfully. Changes committed and pushed to GitHub (`5d73f00`). Automated fallback verification remains planned under T5.7. |
 | 16/12/2026 | US-05: JWT-protected recommendation endpoint | T5.5 completed; implemented `RecommendationsController` with authenticated GET `/api/Recommendations`, retrieval of user preferences and tourism content, interest deserialisation, relevance ranking and fallback recommendations. | Verified unauthorised access (401) and authenticated access (200) using the JWT managed by the React application. The endpoint returned 10 recommendations from 32 available tourism records. Backend compilation succeeded and all 18 existing NUnit tests passed. Changes committed and pushed to GitHub (`01f93e4`). Dedicated recommendation tests remain planned under T5.7. |
 | 17/12/2026 | US-05: React homepage integration | T5.6 completed; integrated personalised recommendations into `HomePage.jsx` using the existing JWT-protected recommendation endpoint. Implemented a responsive horizontal carousel with navigation arrows, tourism images and `Read more` buttons. | Preserved the existing tourism categories and browsing functionality. Fixed the automatic refresh of recommendations after updating questionnaire preferences, without requiring logout or page reload. React production build (`npm run build`) and ESLint (`npm run lint`) passed. Changes committed and pushed to GitHub (`b588359`). Automated recommendation tests remain planned under T5.7. |
+| 18/12/2026 | US-05: Automated testing and verification | T5.7 completed; implemented five NUnit tests in `RecommendationScoringServiceTests.cs` to verify preference scoring, relevance ranking, different rankings for two user profiles and fallback recommendations. | All 5 recommendation tests passed. The complete backend test suite also passed (23/23 tests, 0 failures). Backend compilation succeeded. Changes committed and pushed to GitHub (`2cef8f1`). |
+| 18/12/2026 | Sprint 3: Functional demo verification | Verified the preferences questionnaire, preference saving and retrieval, automatic recommendation refresh, horizontal carousel navigation, tourism detail page and return to homepage. | Manual frontend-backend checks completed successfully. Recommendation scoring, ranking for two different preference profiles and fallback were verified separately through NUnit tests. All 23 backend tests passed. Sprint Review documentation remains to be completed. |
 
 
 
@@ -709,6 +712,30 @@ invented data.
 US-04 was completed after successful automated tests and frontend-backend integration verification. The remaining Sprint effort concerns US-05 — Personalised Recommendations.
 
 
+### Progress Update — 18/12/2026
+
+- Completed User Stories: 2 (US-04, US-05).
+- Completed Story Points: 11.
+- Remaining Story Points: 0.
+- Completed Tasks: 13/13.
+- Remaining Tasks: 0.
+
+US-05 was completed after implementing and verifying personalised recommendations, relevance ranking and fallback behaviour. Five dedicated NUnit tests passed, and the complete backend test suite passed (23/23 tests). The Sprint Goal has been achieved. Sprint Review, Sprint Retrospective and Git integration remain to be completed.
+
+
+### Functional Demo Verification — 18/12/2026
+
+The Sprint 3 functional demo was verified successfully.
+
+The manual checks covered the preferences questionnaire, saving and retrieving user preferences, automatic recommendation updates after changing interests, horizontal carousel navigation, tourism content details and return navigation.
+
+Recommendation scoring, relevance ranking, different rankings for two preference profiles and fallback behaviour were verified through five dedicated NUnit tests.
+
+The complete backend test suite passed (23/23 tests), and the frontend production build and ESLint checks passed.
+
+All planned User Stories and development tasks are complete. Sprint Review, Sprint Retrospective and Git integration remain pending.
+
+
 \### Risk Monitoring
 
 
@@ -722,6 +749,18 @@ Sprint execution.
 Observed issues, risk responses and corrective actions
 
 will be documented when relevant evidence is available.
+
+### Risk Monitoring Update — 18/12/2026
+
+- **R1 — User Preference Quality:** The questionnaire was implemented with predefined interests and validated answers. Profile creation and preference persistence were verified through automated and manual tests. No unresolved issues were identified during the checks performed.
+- **R2 — Recommendation Ranking:** Deterministic scoring and alphabetical tie-breaking were implemented. NUnit tests verified scoring, relevance ordering and different rankings for two preference profiles. All tests passed.
+- **R3 — Insufficient Matching Content:** A fallback strategy was implemented to include generic tourism content when personalised matches are insufficient. The fallback behaviour was verified with a dedicated NUnit test.
+- **R4 — Limited Sprint Capacity:** All 13 planned development tasks were completed. Actual working hours were not consistently recorded, so the real effort cannot be reliably compared with the estimated 100 hours.
+
+**Observed technical issue:** During NUnit execution, the backend executable was temporarily locked by a running `SPM.Tourism.Api` process. After the process stopped, the tests completed successfully.
+
+**Final verification:** The complete backend test suite passed (23/23 tests), and the React production build and ESLint checks passed.
+
 
 
 
@@ -777,19 +816,19 @@ requirements have been verified.
 
 
 
-\- \[ ] Recommendations use the user's preference profile.
+\- \[x] Recommendations use the user's preference profile.
 
-\- \[ ] Tourism content receives a relevance score based on defined rules.
+\- \[x] Tourism content receives a relevance score based on defined rules.
 
-\- \[ ] Content is ranked according to relevance.
+\- \[x] Content is ranked according to relevance.
 
-\- \[ ] Personalised content appears first on the homepage.
+\- \[x] Personalised content appears first on the homepage.
 
-\- \[ ] Fallback recommendations are shown when matching content is insufficient.
+\- \[x] Fallback recommendations are shown when matching content is insufficient.
 
-\- \[ ] At least two different user profiles produce different content rankings.
+\- \[x] At least two different user profiles produce different content rankings.
 
-\- \[ ] The existing tourism content browsing functionality remains available.
+\- \[x] The existing tourism content browsing functionality remains available.
 
 
 
@@ -801,9 +840,9 @@ requirements have been verified.
 
 \- \[x] Questionnaire validation and profile generation are tested.
 
-\- \[ ] Recommendation scoring and ordering are tested.
+\- \[x] Recommendation scoring and ordering are tested.
 
-\- \[ ] Fallback behaviour is tested.
+\- \[x] Fallback behaviour is tested.
 
 \- \[x] Backend compilation succeeds.
 
@@ -811,7 +850,7 @@ requirements have been verified.
 
 \- \[x] Manual frontend-backend integration checks succeed.
 
-\- \[ ] Sprint 3 demo scenarios are verified.
+\- \[x] Sprint 3 demo scenarios are verified.
 
 
 
@@ -823,7 +862,7 @@ requirements have been verified.
 
 \- \[ ] Actual working hours are recorded when available.
 
-\- \[ ] Risk responses and schedule deviations are documented.
+\- \[x] Risk responses and schedule deviations are documented.
 
 \- \[ ] Sprint Review is completed.
 
@@ -853,7 +892,7 @@ requirements have been verified.
 
 US-04 status: Done.
 
-US-05 status: To Do.
+US-05 status: Done.
 
 
 
