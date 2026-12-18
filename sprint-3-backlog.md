@@ -1,8 +1,7 @@
-\# Sprint 3 — Sprint Backlog
+# Sprint 3 — Sprint Backlog
 
 
-
-\## 1. Sprint Goal
+## 1. Sprint Goal
 
 
 
@@ -22,29 +21,29 @@ relevant matches are insufficient.
 
 
 
-\## 2. Sprint Information
+## 2. Sprint Information
 
 
 
-\- Sprint: 3
+- Sprint: 3
 
-\- Duration: 3 weeks (planned)
+- Duration: 3 weeks (planned)
 
-\- Team: 1 developer
+- Team: 1 developer
 
-\- Availability: 6 hours/day, 6 days/week
+- Availability: 6 hours/day, 6 days/week
 
-\- Available capacity: 108 hours
+- Available capacity: 108 hours
 
-\- Estimated workload: 100 hours
+- Estimated workload: 100 hours
 
-\- Capacity buffer: 8 hours
+- Capacity buffer: 8 hours
 
-\- Status: In Progress
+- Status: Completed
 
 
 
-\## 3. Selected User Stories
+## 3. Selected User Stories
 
 
 
@@ -56,7 +55,7 @@ relevant matches are insufficient.
 
 | US-05 | Personalised Recommendations | 8 | Done |
 
-| \*\*Total\*\* | | \*\*11\*\* | |
+| **Total** | | **11** | |
 
 
 
@@ -70,19 +69,19 @@ confirmed during Sprint Planning.
 
 
 
-\## 4. Preliminary Capacity Assessment
+## 4. Preliminary Capacity Assessment
 
 
 
-\- Initial estimation reference: US-02 = 2 SP / 28 hours.
+- Initial estimation reference: US-02 = 2 SP / 28 hours.
 
-\- Preliminary approximation: 14 hours per SP.
+- Preliminary approximation: 14 hours per SP.
 
-\- Candidate workload: 11 SP.
+- Candidate workload: 11 SP.
 
-\- Preliminary effort: 154 hours.
+- Preliminary effort: 154 hours.
 
-\- Available capacity: 72 hours.
+- Available capacity: 72 hours.
 
 
 
@@ -102,33 +101,33 @@ before confirming the Sprint commitment.
 
 
 
-\## 5. Sprint Planning Status
+## 5. Sprint Planning Status
 
 
 
-\- User Stories identified.
+- User Stories identified.
 
-\- Sprint Goal defined.
+- Sprint Goal defined.
 
-\- Preliminary capacity constraint identified.
+- Preliminary capacity constraint identified.
 
-\- Task decomposition: Completed.
+- Task decomposition: Completed.
 
-\- Capacity assessment: Completed.
+- Capacity assessment: Completed.
 
-\- Risk Planning: Completed.
+- Risk Planning: Completed.
 
-\- Sprint Monitoring: Defined.
+- Sprint Monitoring: Defined.
 
-\- Definition of Done: Defined.
-
-
-
-\## 6. Task Decomposition
+- Definition of Done: Defined.
 
 
 
-\### US-04 — Preferences Questionnaire (3 SP)
+## 6. Task Decomposition
+
+
+
+### US-04 — Preferences Questionnaire (3 SP)
 
 
 
@@ -148,7 +147,7 @@ before confirming the Sprint commitment.
 
 | T4.6 | Perform automated testing and integration verification | 6 | Done |
 
-| \*\*Total\*\* | | \*\*38\*\* | |
+| **Total** | | **38** | |
 
 
 
@@ -170,7 +169,7 @@ SQLite persistence and React application architecture.
 
 
 
-\#### T4.1 — Questionnaire Design
+#### T4.1 — Questionnaire Design
 
 
 
@@ -178,7 +177,7 @@ The questionnaire collects three aspects of user preferences:
 
 
 
-1\. Tourism interests (multiple selection):
+1. Tourism interests (multiple selection):
 
 &#x20;  - History and architecture
 
@@ -192,7 +191,7 @@ The questionnaire collects three aspects of user preferences:
 
 
 
-2\. Travel style (single selection):
+2. Travel style (single selection):
 
 &#x20;  - Independent exploration
 
@@ -202,7 +201,7 @@ The questionnaire collects three aspects of user preferences:
 
 
 
-3\. Time availability (single selection):
+3. Time availability (single selection):
 
 &#x20;  - A few hours
 
@@ -212,7 +211,7 @@ The questionnaire collects three aspects of user preferences:
 
 
 
-\### Interest Mapping
+### Interest Mapping
 
 
 
@@ -284,7 +283,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 
 
-\### US-05 — Personalised Recommendations (8 SP)
+### US-05 — Personalised Recommendations (8 SP)
 
 
 
@@ -306,7 +305,7 @@ Reference: `Sprint 3 Overview.pdf`, slides 5 and 8. The implementation follows t
 
 | T5.7 | Perform automated tests and verify two different user profiles | 10 | Done |
 
-| \*\*Total\*\* | | \*\*62\*\* | |
+| **Total** | | **62** | |
 
 
 
@@ -357,11 +356,11 @@ T5.1 completed (14/12/2026): Defined the initial recommendation ranking rules ba
 
 
 
-\## 7. Sprint Capacity Review
+## 7. Sprint Capacity Review
 
 
 
-\### Initial Planning Constraint
+### Initial Planning Constraint
 
 
 
@@ -371,11 +370,11 @@ The original two-week Sprint capacity was 72 hours.
 
 Task Decomposition produced the following estimates:
 
-\- US-04: 38 hours.
+- US-04: 38 hours.
 
-\- US-05: 62 hours.
+- US-05: 62 hours.
 
-\- Total estimated effort: 100 hours.
+- Total estimated effort: 100 hours.
 
 
 
@@ -385,7 +384,7 @@ by 28 hours.
 
 
 
-\### Confirmed Planning Adjustment
+### Confirmed Planning Adjustment
 
 
 
@@ -395,17 +394,17 @@ User Stories and the complete Sprint 3 objectives.
 
 
 
-\- Daily availability: 6 hours.
+- Daily availability: 6 hours.
 
-\- Weekly availability: 36 hours.
+- Weekly availability: 36 hours.
 
-\- Confirmed Sprint duration: 3 weeks.
+- Confirmed Sprint duration: 3 weeks.
 
-\- Confirmed capacity: 108 hours.
+- Confirmed capacity: 108 hours.
 
-\- Estimated workload: 100 hours.
+- Estimated workload: 100 hours.
 
-\- Capacity buffer: 8 hours.
+- Capacity buffer: 8 hours.
 
 
 
@@ -431,11 +430,11 @@ as identified in the Sprint 2 Retrospective.
 
 
 
-\## 8. Risk Planning
+## 8. Risk Planning
 
 
 
-\### Risk Assessment Method
+### Risk Assessment Method
 
 
 
@@ -445,21 +444,21 @@ adopted in Sprint 2.
 
 
 
-\- Probability: 1 (Very Low) to 4 (Very High).
+- Probability: 1 (Very Low) to 4 (Very High).
 
-\- Impact: 1 (Minor) to 4 (Critical).
+- Impact: 1 (Minor) to 4 (Critical).
 
-\- Risk Exposure = Probability x Impact.
+- Risk Exposure = Probability x Impact.
 
-\- Low Risk: 1-4.
+- Low Risk: 1-4.
 
-\- Medium Risk: 5-9.
+- Medium Risk: 5-9.
 
-\- High Risk: 10-16.
+- High Risk: 10-16.
 
 
 
-\### Risk Register
+### Risk Register
 
 
 
@@ -477,51 +476,51 @@ adopted in Sprint 2.
 
 
 
-\### Risk Response Planning
+### Risk Response Planning
 
 
 
-\#### R1 — User Preference Quality
+#### R1 — User Preference Quality
 
-\- Mitigation: Define clear questionnaire questions and consistent answer options.
+- Mitigation: Define clear questionnaire questions and consistent answer options.
 
-\- Contingency: Refine questionnaire mapping and profile generation.
+- Contingency: Refine questionnaire mapping and profile generation.
 
-\- Monitoring: Verify generated profiles using different questionnaire answers.
-
-
-
-\#### R2 — Recommendation Ranking
-
-\- Mitigation: Define deterministic scoring rules and explicit ranking weights.
-
-\- Contingency: Adjust scoring weights and correct ranking logic based on test results.
-
-\- Monitoring: Compare rankings generated for at least two different user profiles.
+- Monitoring: Verify generated profiles using different questionnaire answers.
 
 
 
-\#### R3 — Insufficient Matching Content
+#### R2 — Recommendation Ranking
 
-\- Mitigation: Design a fallback strategy that progressively relaxes matching constraints.
+- Mitigation: Define deterministic scoring rules and explicit ranking weights.
 
-\- Contingency: Include additional available tourism content when personalised matches are insufficient.
+- Contingency: Adjust scoring weights and correct ranking logic based on test results.
 
-\- Monitoring: Verify that the application displays additional results even when few items match.
-
-
-
-\#### R4 — Limited Sprint Capacity
-
-\- Mitigation: Track actual working hours and review remaining effort regularly.
-
-\- Contingency: Replan implementation details while preserving the Sprint Goal and acceptance criteria.
-
-\- Monitoring: Compare actual progress against the 100-hour estimate and 108-hour capacity.
+- Monitoring: Compare rankings generated for at least two different user profiles.
 
 
 
-\### Risk Monitoring
+#### R3 — Insufficient Matching Content
+
+- Mitigation: Design a fallback strategy that progressively relaxes matching constraints.
+
+- Contingency: Include additional available tourism content when personalised matches are insufficient.
+
+- Monitoring: Verify that the application displays additional results even when few items match.
+
+
+
+#### R4 — Limited Sprint Capacity
+
+- Mitigation: Track actual working hours and review remaining effort regularly.
+
+- Contingency: Replan implementation details while preserving the Sprint Goal and acceptance criteria.
+
+- Monitoring: Compare actual progress against the 100-hour estimate and 108-hour capacity.
+
+
+
+### Risk Monitoring
 
 
 
@@ -543,11 +542,11 @@ planning baseline.
 
 
 
-\## 9. Sprint Monitoring
+## 9. Sprint Monitoring
 
 
 
-\### Monitoring Strategy
+### Monitoring Strategy
 
 
 
@@ -561,21 +560,21 @@ The following indicators will be tracked:
 
 
 
-\- Task status: To Do, In Progress, Done.
+- Task status: To Do, In Progress, Done.
 
-\- Estimated hours versus actual working hours.
+- Estimated hours versus actual working hours.
 
-\- Remaining effort for incomplete tasks.
+- Remaining effort for incomplete tasks.
 
-\- Completed and remaining Story Points.
+- Completed and remaining Story Points.
 
-\- Schedule deviations and corrective actions.
+- Schedule deviations and corrective actions.
 
-\- Risk Exposure and risk response effectiveness.
+- Risk Exposure and risk response effectiveness.
 
 
 
-\### Initial Sprint Baseline
+### Initial Sprint Baseline
 
 
 
@@ -609,7 +608,7 @@ criteria and Definition of Done.
 
 
 
-\### Actual Effort Tracking
+### Actual Effort Tracking
 
 
 
@@ -649,15 +648,16 @@ Actual working hours will be recorded for each task.
 
 
 
-Actual hours will be updated after completing work
+Actual working hours were not consistently recorded during
+Sprint 3. Therefore, a reliable comparison between actual
+effort and the estimated 100 hours is not available.
 
-sessions. Missing values will not be replaced with
-
-estimated hours.
-
+Missing values have not been replaced with estimated hours.
+This issue is documented in the Sprint Retrospective.
 
 
-\### Planned vs Actual Schedule
+
+### Planned vs Actual Schedule
 
 
 
@@ -683,17 +683,17 @@ estimated hours.
 
 
 
-\### Sprint Burndown
+### Sprint Burndown
 
 
 
 Initial baseline:
 
-\- Planned Story Points: 11.
+- Planned Story Points: 11.
 
-\- Remaining Story Points: 11.
+- Remaining Story Points: 11.
 
-\- Completed Story Points: 0.
+- Completed Story Points: 0.
 
 
 
@@ -721,7 +721,7 @@ US-04 was completed after successful automated tests and frontend-backend integr
 - Remaining Tasks: 0.
 
 US-05 was completed after implementing and verifying personalised recommendations, relevance ranking and fallback behaviour. Five dedicated NUnit tests passed, and the complete backend test suite passed (23/23 tests). The Sprint Goal has been achieved. Sprint Review and Sprint Retrospective were subsequently completed.
-Git integration remains pending.
+Git integration was subsequently completed through Pull Request #9.
 
 
 ### Functional Demo Verification — 18/12/2026
@@ -734,10 +734,12 @@ Recommendation scoring, relevance ranking, different rankings for two preference
 
 The complete backend test suite passed (23/23 tests), and the frontend production build and ESLint checks passed.
 
-All planned User Stories and development tasks are complete. Sprint Review, Sprint Retrospective and Git integration remain pending.
+All planned User Stories and development tasks were completed.
+Sprint Review, Sprint Retrospective and Git integration
+were subsequently completed.
 
 
-\### Risk Monitoring
+### Risk Monitoring
 
 
 
@@ -765,25 +767,25 @@ will be documented when relevant evidence is available.
 
 
 
-\### Improvement Actions from Sprint 2
+### Improvement Actions from Sprint 2
 
 
 
-\- IA-01: Record actual working hours for each task.
+- IA-01: Record actual working hours for each task.
 
-\- IA-02: Review remaining work and risks regularly.
+- IA-02: Review remaining work and risks regularly.
 
-\- IA-03: Integrate automated tests earlier in development.
+- IA-03: Integrate automated tests earlier in development.
 
-\- IA-04: Reserve capacity for testing, documentation and Git.
+- IA-04: Reserve capacity for testing, documentation and Git.
 
-\- IA-05: Review estimates when implementation complexity changes.
-
-
+- IA-05: Review estimates when implementation complexity changes.
 
 
 
-\## 10. Definition of Done
+
+
+## 10. Definition of Done
 
 
 
@@ -795,99 +797,99 @@ requirements have been verified.
 
 
 
-\### US-04 — Preferences Questionnaire
+### US-04 — Preferences Questionnaire
 
 
 
-\- \[x] Authenticated users can complete the questionnaire.
+- [x] Authenticated users can complete the questionnaire.
 
-\- \[x] Questionnaire answers are validated.
+- [x] Questionnaire answers are validated.
 
-\- \[x] Answers are transformed into a preference profile vector.
+- [x] Answers are transformed into a preference profile vector.
 
-\- \[x] User preferences are stored in SQLite.
+- [x] User preferences are stored in SQLite.
 
-\- \[x] Saved preferences can be retrieved for the authenticated user.
+- [x] Saved preferences can be retrieved for the authenticated user.
 
-\- \[x] The questionnaire is integrated into the React application.
-
-
-
-\### US-05 — Personalised Recommendations
+- [x] The questionnaire is integrated into the React application.
 
 
 
-\- \[x] Recommendations use the user's preference profile.
-
-\- \[x] Tourism content receives a relevance score based on defined rules.
-
-\- \[x] Content is ranked according to relevance.
-
-\- \[x] Personalised content appears first on the homepage.
-
-\- \[x] Fallback recommendations are shown when matching content is insufficient.
-
-\- \[x] At least two different user profiles produce different content rankings.
-
-\- \[x] The existing tourism content browsing functionality remains available.
+### US-05 — Personalised Recommendations
 
 
 
-\### Testing and Quality
+- [x] Recommendations use the user's preference profile.
+
+- [x] Tourism content receives a relevance score based on defined rules.
+
+- [x] Content is ranked according to relevance.
+
+- [x] Personalised content appears first on the homepage.
+
+- [x] Fallback recommendations are shown when matching content is insufficient.
+
+- [x] At least two different user profiles produce different content rankings.
+
+- [x] The existing tourism content browsing functionality remains available.
 
 
 
-\- \[x] Relevant NUnit automated tests are implemented and passed.
-
-\- \[x] Questionnaire validation and profile generation are tested.
-
-\- \[x] Recommendation scoring and ordering are tested.
-
-\- \[x] Fallback behaviour is tested.
-
-\- \[x] Backend compilation succeeds.
-
-\- \[x] Frontend ESLint and production build succeed.
-
-\- \[x] Manual frontend-backend integration checks succeed.
-
-\- \[x] Sprint 3 demo scenarios are verified.
+### Testing and Quality
 
 
 
-\### Documentation and Scrum Process
+- [x] Relevant NUnit automated tests are implemented and passed.
+
+- [x] Questionnaire validation and profile generation are tested.
+
+- [x] Recommendation scoring and ordering are tested.
+
+- [x] Fallback behaviour is tested.
+
+- [x] Backend compilation succeeds.
+
+- [x] Frontend ESLint and production build succeed.
+
+- [x] Manual frontend-backend integration checks succeed.
+
+- [x] Sprint 3 demo scenarios are verified.
 
 
 
-\- \[x] Sprint Backlog reflects actual task progress.
-
-\- \[ ] Actual working hours are recorded when available.
-
-\- \[x] Risk responses and schedule deviations are documented.
-
-\- \[x] Sprint Review is completed.
-
-\- \[x] Sprint Retrospective is completed.
+### Documentation and Scrum Process
 
 
 
-\### Git and Integration
+- [x] Sprint Backlog reflects actual task progress.
+
+- [ ] Actual working hours are recorded when available.
+
+- [x] Risk responses and schedule deviations are documented.
+
+- [x] Sprint Review is completed.
+
+- [x] Sprint Retrospective is completed.
 
 
 
-\- \[x] Implementation changes are committed and pushed.
-
-\- \[ ] Pull Request is created and reviewed.
-
-\- \[ ] Required pre-merge checks are satisfied.
-
-\- \[ ] Pull Request is merged into main.
-
-\- \[ ] Local main branch is synchronised.
+### Git and Integration
 
 
 
-\### Final Verification
+- [x] Implementation changes are committed and pushed.
+
+- [x] Pull Request is created and reviewed.
+
+- [x] Required pre-merge checks are satisfied.
+
+- [x] Pull Request is merged into main.
+
+- [x] Local main branch is synchronised.
+
+
+
+### Final Verification
 
 
 
@@ -951,7 +953,7 @@ recommendations when matching content is insufficient.
 - Tourism detail pages and return navigation were verified manually.
 - Functional acceptance criteria for US-04 and US-05 were satisfied.
 - Implementation changes committed and pushed to the feature branch.
-- Pull Request and merge into main remain pending.
+- Pull Request #9 was subsequently merged into main.
 
 
 ### Sprint Outcome
@@ -982,7 +984,7 @@ tourism content attributes are incomplete.
 Further improvements may be considered in later Sprints.
 
 Sprint Review and Sprint Retrospective have been completed.
-Git integration remains pending.
+Git integration was subsequently completed through Pull Request #9.
 
 
 ## 12. Sprint Retrospective — 2026-12-18
@@ -1059,6 +1061,23 @@ The main improvement priorities for Sprint 4 are
 consistent effort tracking, earlier automated testing
 and progressive integration verification.
 
-Pull Request creation, review and merge into main
-remain to be completed.
+Pull Request #9 was subsequently reviewed and merged into main.
+
+
+### Sprint 3 Closure — 2026-12-18
+
+Sprint 3 was completed successfully.
+
+Both User Stories (US-04 and US-05) were delivered,
+with all 13 planned tasks and 11 Story Points completed.
+
+The Sprint Review and Sprint Retrospective were completed.
+The implementation was integrated into main through
+Pull Request #9 (merge commit `700aee5`).
+
+The local main branch was synchronised with origin/main.
+
+Actual working hours were not consistently recorded.
+This limitation remains documented in the Sprint Retrospective
+and will be addressed during Sprint 4.
 
