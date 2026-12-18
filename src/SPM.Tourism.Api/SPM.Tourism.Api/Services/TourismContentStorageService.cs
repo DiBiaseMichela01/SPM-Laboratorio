@@ -34,15 +34,22 @@ public class TourismContentStorageService
             }
 
             // Check whether the record is already in SQLite
-            bool alreadyExists = await _dbContext.TourismContents
-                .AnyAsync(existing =>
-                    existing.Category == content.Category &&
-                    existing.ExternalId == content.ExternalId);
+	TourismContent? existingContent = await _dbContext.TourismContents
+    		.FirstOrDefaultAsync(existing =>
+        		existing.Category == content.Category &&
+        		existing.ExternalId == content.ExternalId);
 
-            if (alreadyExists)
-            {
-                continue;
-            }
+	if (existingContent != null)
+	{
+   		// Update the duration when available
+    		if (content.EstimatedDurationMinutes.HasValue)
+    		{
+        		existingContent.EstimatedDurationMinutes =
+            			content.EstimatedDurationMinutes;
+    		}
+
+    		continue;
+}
 
             // Prepare the new record for insertion
             _dbContext.TourismContents.Add(content);

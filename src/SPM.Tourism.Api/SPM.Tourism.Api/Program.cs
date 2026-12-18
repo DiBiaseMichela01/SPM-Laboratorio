@@ -60,6 +60,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
  options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<AuthService>();
+// Register the user profile service
+builder.Services.AddScoped<UserProfileService>();
+
+// Register the recommendation data service
+builder.Services.AddScoped<RecommendationDataService>();
+
+// Register the recommendation scoring service
+builder.Services.AddScoped<RecommendationScoringService>();
 
 // Register the service for retrieving external tourism data
 builder.Services.AddScoped<TourismContentStorageService>();

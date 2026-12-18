@@ -14,6 +14,8 @@ namespace SPM.Tourism.Api.Models
         public string? Description { get; set; }
 
         public string? Typology { get; set; }
+	
+	public int? EstimatedDurationMinutes { get; set; }
 
         public string Municipality { get; set; } = string.Empty;
 

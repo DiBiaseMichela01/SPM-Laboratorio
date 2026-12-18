@@ -10,5 +10,15 @@ namespace SPM.Tourism.Api.Data
 
     public DbSet<User> Users { get; set; }
         public DbSet<TourismContent> TourismContents { get; set; }
-    }
+	public DbSet<UserPreferences> UserPreferences { get; set; }
+ 	protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    base.OnModelCreating(modelBuilder);
+
+    modelBuilder.Entity<UserPreferences>()
+        .HasOne(p => p.User)
+        .WithOne()
+        .HasForeignKey<UserPreferences>(p => p.UserId);
+}	
+}
 }
