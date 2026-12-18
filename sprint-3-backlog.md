@@ -720,7 +720,8 @@ US-04 was completed after successful automated tests and frontend-backend integr
 - Completed Tasks: 13/13.
 - Remaining Tasks: 0.
 
-US-05 was completed after implementing and verifying personalised recommendations, relevance ranking and fallback behaviour. Five dedicated NUnit tests passed, and the complete backend test suite passed (23/23 tests). The Sprint Goal has been achieved. Sprint Review, Sprint Retrospective and Git integration remain to be completed.
+US-05 was completed after implementing and verifying personalised recommendations, relevance ranking and fallback behaviour. Five dedicated NUnit tests passed, and the complete backend test suite passed (23/23 tests). The Sprint Goal has been achieved. Sprint Review and Sprint Retrospective were subsequently completed.
+Git integration remains pending.
 
 
 ### Functional Demo Verification — 18/12/2026
@@ -864,9 +865,9 @@ requirements have been verified.
 
 \- \[x] Risk responses and schedule deviations are documented.
 
-\- \[ ] Sprint Review is completed.
+\- \[x] Sprint Review is completed.
 
-\- \[ ] Sprint Retrospective is completed.
+\- \[x] Sprint Retrospective is completed.
 
 
 
@@ -901,4 +902,163 @@ The User Stories will be marked Done only after their
 respective acceptance criteria and Definition of Done
 
 requirements have been satisfied.
+
+
+## 11. Sprint Review — 2026-12-18
+
+### Sprint Goal Evaluation
+
+The Sprint Goal was achieved.
+
+Authenticated users can complete a preferences questionnaire
+and save their tourism interests, travel style and time availability
+in SQLite.
+
+The application retrieves the saved user profile and provides
+personalised tourism recommendations for Gradara.
+
+Tourism content is ranked according to relevance, with fallback
+recommendations when matching content is insufficient.
+
+
+### Completed Product Increment
+
+- US-04 — Preferences Questionnaire: Done (3 Story Points).
+- US-05 — Personalised Recommendations: Done (8 Story Points).
+- All 13 implementation tasks completed.
+- Preferences questionnaire integrated into the React application.
+- JWT-protected user preferences endpoints implemented.
+- User preference profiles stored and retrieved through SQLite.
+- Preference-based relevance scoring and ranking implemented.
+- Fallback recommendation strategy implemented.
+- JWT-protected recommendations endpoint implemented.
+- Personalised recommendations displayed in a responsive homepage carousel.
+- Recommendations automatically refreshed after updating preferences.
+- Existing tourism browsing and detail pages preserved.
+
+
+### Verification Results
+
+- All 23 NUnit tests passed.
+- Five automated tests verified recommendation scoring, ranking,
+  different rankings for two preference profiles and fallback behaviour.
+- Backend build completed successfully.
+- Frontend ESLint and production build passed.
+- Questionnaire completion, preference saving and retrieval were
+  verified manually.
+- Recommendation updates and horizontal carousel navigation were
+  verified manually.
+- Tourism detail pages and return navigation were verified manually.
+- Functional acceptance criteria for US-04 and US-05 were satisfied.
+- Implementation changes committed and pushed to the feature branch.
+- Pull Request and merge into main remain pending.
+
+
+### Sprint Outcome
+
+| Indicator | Result |
+|---|---|
+| Planned Story Points | 11 |
+| Completed Story Points | 11 |
+| Remaining Story Points | 0 |
+| User Stories Completed | 2/2 |
+| Tasks Completed | 13/13 |
+| Sprint Goal | Achieved |
+
+
+### Feedback and Follow-up
+
+The implemented functionality satisfies the functional acceptance
+criteria of US-04 and US-05.
+
+No additional stakeholder feedback was recorded during
+this individual project review.
+
+The recommendation system currently prioritises tourism interests.
+Travel style and time availability are stored in the user profile
+but are not used in relevance scoring because the available
+tourism content attributes are incomplete.
+
+Further improvements may be considered in later Sprints.
+
+Sprint Review and Sprint Retrospective have been completed.
+Git integration remains pending.
+
+
+## 12. Sprint Retrospective — 2026-12-18
+
+### What Went Well
+
+- All US-04 and US-05 acceptance criteria were satisfied.
+- Both User Stories were completed through 13 manageable tasks.
+- The existing authentication, SQLite and React architecture
+  supported the implementation of user personalisation.
+- Deterministic scoring rules simplified recommendation testing.
+- Five dedicated NUnit tests verified scoring, ranking,
+  different user preference profiles and fallback behaviour.
+- The complete backend test suite passed (23/23 tests).
+- Manual frontend-backend verification confirmed successful
+  questionnaire saving, recommendation updates and navigation.
+- Risk responses helped address incomplete tourism content
+  attributes and insufficient personalised matches.
+- Implementation changes were committed and pushed
+  progressively to the feature branch.
+
+
+### What Could Be Improved
+
+- Actual working hours were not recorded consistently,
+  preventing a reliable comparison with the 100-hour estimate.
+- Dedicated recommendation tests were implemented towards
+  the end of the Sprint, under T5.7.
+- Frontend integration required an additional correction to
+  refresh recommendations after updating user preferences.
+- The available tourism content attributes did not support
+  using travel style and time availability in relevance scoring.
+- Sprint Review, Retrospective and Git integration were
+  performed after the development tasks were completed.
+
+
+### Lessons Learned
+
+- Actual working hours must be recorded during development
+  to assess estimation accuracy and capacity usage.
+- Automated tests should be introduced progressively,
+  alongside the corresponding implementation tasks.
+- Deterministic scoring rules improve testability and
+  make recommendation behaviour easier to verify.
+- Missing external content attributes must be handled
+  without inventing values or excluding valid content.
+- Frontend-backend integration should be verified after
+  changes to user preferences and application state.
+- Scrum documentation and Git integration should be
+  planned as explicit Sprint completion activities.
+
+
+### Improvement Actions for Sprint 4
+
+| ID | Improvement Action |
+|---|---|
+| IA-01 | Record actual working hours after each development session. |
+| IA-02 | Introduce automated tests alongside implementation tasks. |
+| IA-03 | Verify frontend-backend integration progressively, including state updates and navigation. |
+| IA-04 | Review external data limitations before designing functionality that depends on unavailable attributes. |
+| IA-05 | Reserve explicit capacity for testing, Sprint documentation and Git integration. |
+
+
+### Retrospective Outcome
+
+Sprint 3 achieved its functional objective and completed
+all 11 planned Story Points across US-04 and US-05.
+
+The Sprint delivered a working preferences questionnaire,
+persistent user profiles and personalised tourism
+recommendations with deterministic ranking and fallback.
+
+The main improvement priorities for Sprint 4 are
+consistent effort tracking, earlier automated testing
+and progressive integration verification.
+
+Pull Request creation, review and merge into main
+remain to be completed.
 
